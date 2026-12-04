@@ -1,0 +1,265 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #080d1a;
+    color: #f1f5f9;
+}
+
+.custom-navbar {
+    background: #080d1a;
+    padding: 18px 0;
+    border-bottom: 1px solid #1e293b;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+}
+
+    .navbar-brand span {
+        color: #38bdf8;
+    }
+
+.navbar-nav {
+    gap: 22px;
+}
+
+.nav-link, .nav-login {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .nav-link:hover, .nav-login:hover {
+        color: #38bdf8 !important;
+    }
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.btn-primary {
+    background: #0284c7;
+    border-color: #0284c7;
+    padding: 11px 22px;
+    font-weight: 600;
+}
+
+    .btn-primary:hover {
+        background: #0369a1;
+        border-color: #0369a1;
+    }
+
+.hero-section {
+    background: radial-gradient(ellipse at 80% 40%, #12345a 0%, transparent 45%), #080d1a;
+    padding: 110px 0;
+    min-height: 580px;
+}
+
+    .hero-section .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+    }
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-tag, .section-tag {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 25px 0;
+}
+
+    .hero-content h1 span {
+        color: #38bdf8;
+    }
+
+.hero-content p {
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 570px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.hero-decoration {
+    width: 390px;
+    flex-shrink: 0;
+}
+
+.code-card {
+    background: #111c30;
+    border: 1px solid #263b59;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 20px 70px #0008;
+    transform: rotate(2deg);
+}
+
+.code-dots {
+    color: #38bdf8;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.code-card pre {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.code-purple {
+    color: #c084fc;
+}
+
+.code-yellow {
+    color: #facc15;
+}
+
+.features-section {
+    background: #0d1525;
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+    .section-heading h2, .events-content h2 {
+        font-size: 38px;
+        font-weight: 750;
+        margin: 15px 0;
+    }
+
+    .section-heading p, .events-content p {
+        color: #94a3b8;
+    }
+
+.feature-card {
+    height: 100%;
+    padding: 32px;
+    background: #111c30;
+    border: 1px solid #263b59;
+    border-radius: 14px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: #38bdf8;
+    }
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.events-section {
+    padding: 90px 0;
+    text-align: center;
+    background: #080d1a;
+}
+
+.events-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+    .events-content p {
+        margin: 20px 0 30px;
+    }
+
+.join-section {
+    padding: 50px 0;
+    background: #0d1525;
+}
+
+    .join-section p {
+        color: #94a3b8;
+        margin-top: 12px;
+    }
+
+.footer {
+    padding: 25px 0;
+    background: #080d1a;
+    border-top: 1px solid #1e293b;
+    text-align: center;
+}
+
+    .footer p {
+        margin: 0;
+        color: #64748b;
+    }
+
+@media (max-width: 991px) {
+    .navbar-actions {
+        margin-top: 15px;
+        justify-content: flex-start;
+    }
+
+    .hero-section .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-decoration {
+        width: 100%;
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 75px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .section-heading h2, .events-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        text-align: center;
+    }
+}
