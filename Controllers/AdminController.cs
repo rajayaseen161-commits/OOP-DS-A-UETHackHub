@@ -398,3 +398,93 @@ namespace UETHackHub.Controllers
         {
             // Find the selected hackathon.
             var hackathon = await _context.Hackathons
+
+             .FirstOrDefaultAsync(h => h.Id == hackathonId);
+
+            if (hackathon == null)
+                return NotFound();
+
+            // Retrieve all submissions belonging to this hackathon.
+            var submissions = await _context.Submissions
+                .Include(s => s.Team)
+                .Where(s => s.Team != null &&
+                            s.Team.HackathonId == hackathonId)
+                .ToListAsync();
+
+            // Retrieve evaluations submitted by all Judges for these projects.
+            var evaluations = await _context.Evaluations
+                .Include(e => e.Judge)
+                .Where(e => e.Submission != null &&
+                            e.Submission.Team != null &&
+                            e.Submission.Team.HackathonId == hackathonId)
+                .ToListAsync();
+
+            // Send the hackathon and evaluation data to the Results view.
+            ViewBag.Hackathon = hackathon;
+            ViewBag.Evaluations = evaluations;
+
+            return View(submissions);
+        }
+
+
+        // Allows Admin to publish or unpublish hackathon results.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleResultsPublication(int hackathonId)
+        {
+            // Find the selected hackathon.
+            var hackathon = await _context.Hackathons
+                .FirstOrDefaultAsync(h => h.Id == hackathonId);
+
+            if (hackathon == null)
+                return NotFound();
+
+            // Switch the results publication status.
+            hackathon.ResultsPublished = !hackathon.ResultsPublished;
+
+            // Save the updated status in the database.
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = hackathon.ResultsPublished
+                ? "Hackathon results published successfully."
+                : "Hackathon results unpublished successfully.";
+
+            // Return to the Results page.
+            return RedirectToAction("Results", new { hackathonId });
+        }
+
+        // Displays platform statistics and KPIs for the Admin.
+        public async Task<IActionResult> Dashboard()
+        {
+            // Count all hackathons.
+            ViewBag.TotalHackathons = await _context.Hackathons.CountAsync();
+
+            // Count all registered Participants.
+            var participants = await _userManager.GetUsersInRoleAsync("Participant");
+            ViewBag.TotalParticipants = participants.Count;
+
+            // Count all registered Judges.
+            var judges = await _userManager.GetUsersInRoleAsync("Judge");
+            ViewBag.TotalJudges = judges.Count;
+
+            // Count all teams and project submissions.
+            ViewBag.TotalTeams = await _context.Teams.CountAsync();
+            ViewBag.TotalSubmissions = await _context.Submissions.CountAsync();
+
+            // Count submissions that have received at least one evaluation.
+            int evaluatedProjects = await _context.Evaluations
+                .Select(e => e.SubmissionId)
+                .Distinct()
+                .CountAsync();
+
+            ViewBag.EvaluatedProjects = evaluatedProjects;
+
+            // Calculate projects that are still awaiting evaluation.
+            ViewBag.PendingEvaluations =
+                ViewBag.TotalSubmissions - evaluatedProjects;
+
+            return View();
+        }
+
+    }
+}
