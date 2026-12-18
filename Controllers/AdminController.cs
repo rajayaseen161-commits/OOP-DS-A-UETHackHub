@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using UETHackHub.Data;
 using UETHackHub.Models;
 
@@ -147,3 +148,153 @@ namespace UETHackHub.Controllers
 
             if (hackathon == null)
                 return NotFound();
+
+            _context.Hackathons.Remove(hackathon);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> CreateTrack()
+        {
+            ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateTrack(Track track)
+        {
+            bool hackathonExists = await _context.Hackathons
+                .AnyAsync(h => h.Id == track.HackathonId);
+
+            if (!hackathonExists)
+            {
+                ModelState.AddModelError("HackathonId", "Please select a valid Hackathon.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+                return View(track);
+            }
+
+            _context.Tracks.Add(track);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Tracks()
+        {
+            var tracks = await _context.Tracks
+                .Include(t => t.Hackathon)
+                .ToListAsync();
+
+            return View(tracks);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> EditTrack(int id)
+        {
+            var track = await _context.Tracks.FindAsync(id);
+
+            if (track == null)
+                return NotFound();
+
+            ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+
+            return View(track);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditTrack(Track track)
+        {
+            bool hackathonExists = await _context.Hackathons
+                .AnyAsync(h => h.Id == track.HackathonId);
+
+            if (!hackathonExists)
+            {
+                ModelState.AddModelError("HackathonId", "Please select a valid Hackathon.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+                return View(track);
+            }
+
+            var existingTrack = await _context.Tracks.FindAsync(track.Id);
+
+            if (existingTrack == null)
+                return NotFound();
+
+            existingTrack.Name = track.Name;
+            existingTrack.Description = track.Description;
+            existingTrack.HackathonId = track.HackathonId;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Tracks");
+        }
+        [HttpGet]
+        public async Task<IActionResult> DeleteTrack(int id)
+        {
+            var track = await _context.Tracks
+                .Include(t => t.Hackathon)
+                .FirstOrDefaultAsync(t => t.Id == id);
+
+            if (track == null)
+                return NotFound();
+
+            return View(track);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteTrackConfirmed(int id)
+        {
+            var track = await _context.Tracks.FindAsync(id);
+
+            if (track == null)
+                return NotFound();
+
+            _context.Tracks.Remove(track);
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Tracks");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AssignJudge()
+        {
+            ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+
+            ViewBag.Judges = await _userManager.GetUsersInRoleAsync("Judge");
+
+            return View();
+        }
+
+        /*This prevents:
+- Assigning nonexistent hackathons.
+- Assigning users who aren't judges.
+- Assigning the same judge twice to one hackathon.*/
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AssignJudge(int hackathonId, string judgeId)
+        {
+            bool hackathonExists = await _context.Hackathons
+                .AnyAsync(h => h.Id == hackathonId);
+
+            if (!hackathonExists)
+                return NotFound();
+
+            var judge = await _userManager.FindByIdAsync(judgeId);
