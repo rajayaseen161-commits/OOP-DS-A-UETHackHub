@@ -198,3 +198,103 @@ namespace UETHackHub.Controllers
             }
 
             ModelState.AddModelError("", "Invalid email or password.");
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return Content("Access Denied! You don't have permission to access this page.");
+        }
+
+        [HttpGet]
+        public IActionResult VerifyOtp(string email)
+        {
+            var model = new VerifyOtpViewModel
+            {
+                Email = email
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> VerifyOtp(VerifyOtpViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Account not found.");
+                return View(model);
+            }
+
+            bool verified = await _otpService.VerifyOtpAsync(user, model.OTP);
+
+            if (verified)
+            {
+                return RedirectToAction("Login");
+            }
+
+            ModelState.AddModelError("", "Invalid or expired OTP.");
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendOtp(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user == null || user.EmailConfirmed)
+            {
+                return RedirectToAction("Login");
+            }
+
+            await _otpService.SendOtpAsync(user);
+
+            return RedirectToAction("VerifyOtp", new { email = user.Email });
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendVerificationLink(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user == null || user.EmailConfirmed)
+            {
+                return RedirectToAction("Login");
+            }
+
+            var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+
+            var encodedToken = WebEncoders.Base64UrlEncode(
+                Encoding.UTF8.GetBytes(token));
+
+            var link = Url.Action(
+                "ConfirmEmail",
+                "Home",
+                new { userId = user.Id, token = encodedToken },
+                Request.Scheme);
+
+            await _emailService.SendEmailAsync(
+                user.Email!,
+                "UETHackHub - Verify Your Email",
+                $"Click this link to verify your account:\n\n{link}\n\n" +
