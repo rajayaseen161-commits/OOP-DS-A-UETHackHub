@@ -298,3 +298,102 @@ namespace UETHackHub.Controllers
                 user.Email!,
                 "UETHackHub - Verify Your Email",
                 $"Click this link to verify your account:\n\n{link}\n\n" +
+                "If you did not request this, ignore this email."
+            );
+
+            return Content("Verification link sent! Please check your email.");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ConfirmEmail(string userId, string token)
+        {
+            if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
+            {
+                return Content("Invalid verification link.");
+            }
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user == null)
+            {
+                return Content("Account not found.");
+            }
+
+            var decodedToken = Encoding.UTF8.GetString(
+                WebEncoders.Base64UrlDecode(token));
+
+            var result = await _userManager.ConfirmEmailAsync(
+                user, decodedToken);
+
+            if (result.Succeeded)
+            {
+                return Content("Email verified successfully! You can now log in.");
+            }
+
+            return Content("Verification link is invalid or has expired.");
+        }
+
+
+        [HttpGet]
+        public IActionResult ChooseVerification(string email)
+        {
+            if (string.IsNullOrEmpty(email))
+            {
+                return RedirectToAction("Register");
+            }
+
+            ViewBag.Email = email;
+
+            return View();
+        }
+
+
+        [HttpGet]
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user == null || !user.EmailConfirmed)
+            {
+                return RedirectToAction("ForgotPasswordConfirmation");
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+            var encodedToken = WebEncoders.Base64UrlEncode(
+                Encoding.UTF8.GetBytes(token));
+
+            var link = Url.Action(
+                "ResetPassword",
+                "Home",
+                new { email = user.Email, token = encodedToken },
+                Request.Scheme);
+
+            await _emailService.SendEmailAsync(
+                user.Email!,
+                "UETHackHub - Password Reset",
+                $"Click this link to reset your password:\n\n{link}\n\n" +
+                "If you did not request this, ignore this email."
+            );
+
+            return RedirectToAction("ForgotPasswordConfirmation");
+        }
+
+
+        [HttpGet]
+        public IActionResult ForgotPasswordConfirmation()
+        {
+            return View();
+        }
+
+
