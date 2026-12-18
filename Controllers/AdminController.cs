@@ -298,3 +298,103 @@ namespace UETHackHub.Controllers
                 return NotFound();
 
             var judge = await _userManager.FindByIdAsync(judgeId);
+
+            if (judge == null || !await _userManager.IsInRoleAsync(judge, "Judge"))
+            {
+                ModelState.AddModelError("", "Please select a valid judge.");
+            }
+
+            bool alreadyAssigned = await _context.JudgeAssignments
+                .AnyAsync(ja => ja.HackathonId == hackathonId && ja.JudgeId == judgeId);
+
+            if (alreadyAssigned)
+            {
+                ModelState.AddModelError("", "This judge is already assigned to this hackathon.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Hackathons = await _context.Hackathons.ToListAsync();
+                ViewBag.Judges = await _userManager.GetUsersInRoleAsync("Judge");
+                return View();
+            }
+
+            var assignment = new JudgeAssignment
+            {
+                HackathonId = hackathonId,
+                JudgeId = judgeId
+            };
+
+            _context.JudgeAssignments.Add(assignment);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Judge assigned successfully.";
+
+            return RedirectToAction("Index");
+        }
+
+        // Displays registered users who can be assigned the Judge role.
+        [HttpGet]
+        public async Task<IActionResult> ManageJudges()
+        {
+            // Retrieve all registered users from the database.
+            var users = await _userManager.Users.ToListAsync();
+
+            // Store eligible users in a separate list.
+            var eligibleUsers = new List<ApplicationUser>();
+
+            foreach (var user in users)
+            {
+                // Exclude users who are already Judges or Admins.
+                bool isJudge = await _userManager.IsInRoleAsync(user, "Judge");
+                bool isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
+
+                if (!isJudge && !isAdmin)
+                {
+                    eligibleUsers.Add(user);
+                }
+            }
+
+            // Send the eligible users to the ManageJudges view.
+            return View(eligibleUsers);
+        }
+
+        // Changes an existing Participant's role to Judge.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PromoteToJudge(string userId)
+        {
+            // Find the selected user using their ID.
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (user == null)
+                return NotFound();
+
+            // Prevent Admin accounts from being promoted.
+            if (await _userManager.IsInRoleAsync(user, "Admin"))
+            {
+                TempData["Error"] = "Admin accounts cannot be promoted to Judge.";
+                return RedirectToAction("ManageJudges");
+            }
+
+            // Add the Judge role to the selected user.
+            var result = await _userManager.AddToRoleAsync(user, "Judge");
+
+            if (result.Succeeded)
+            {
+                TempData["Success"] = user.FullName + " is now a Judge.";
+            }
+            else
+            {
+                TempData["Error"] = "Could not promote this user to Judge.";
+            }
+
+            // Return to the user management page.
+            return RedirectToAction("ManageJudges");
+        }
+
+        // Displays project submissions and their evaluations for a hackathon.
+        public async Task<IActionResult> Results(int hackathonId)
+        {
+            // Find the selected hackathon.
+            var hackathon = await _context.Hackathons
