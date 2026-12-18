@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
+using OOP_DS_A_UETHackHub.Models;
 using System.Diagnostics;
+using System.Text;
+using UETHackHub.Data;
 using UETHackHub.Models;
 using UETHackHub.Services;
-using System.Text;
-using Microsoft.AspNetCore.WebUtilities;
-using UETHackHub.Data;
 
 namespace UETHackHub.Controllers
 {
@@ -97,3 +98,103 @@ namespace UETHackHub.Controllers
                     h.Id == id &&
                     h.IsPublished &&
                     h.EndDate < DateTime.Now);
+
+            // Return a 404 error if the hackathon does not exist.
+            if (hackathon == null)
+            {
+                return NotFound();
+            }
+
+            // Retrieve all tracks belonging to this hackathon.
+            ViewBag.Tracks = await _context.Tracks
+                .Where(t => t.HackathonId == id)
+                .ToListAsync();
+
+            // Send the hackathon to its details page.
+            return View(hackathon);
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var existingRollNumber = await _userManager.Users
+                .AnyAsync(u => u.RollNumber == model.RollNumber);
+
+            if (existingRollNumber)
+            {
+                ModelState.AddModelError("RollNumber", "This roll number is already registered.");
+                return View(model);
+            }
+
+            var user = new ApplicationUser
+            {
+                UserName = model.Email,
+                Email = model.Email,
+                FullName = model.FullName,
+                RollNumber = model.RollNumber
+            };
+
+            var result = await _userManager.CreateAsync(user, model.Password);
+
+            if (result.Succeeded)
+            {
+                await _userManager.AddToRoleAsync(user, "Participant");
+
+
+                return RedirectToAction("ChooseVerification", new { email = user.Email });
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _signInManager.PasswordSignInAsync(
+                model.Email,
+                model.Password,
+                model.RememberMe,
+                lockoutOnFailure: false
+            );
+
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            ModelState.AddModelError("", "Invalid email or password.");
