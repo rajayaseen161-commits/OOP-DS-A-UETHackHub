@@ -1,0 +1,107 @@
+@model UETHackHub.Models.Team
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red">@TempData["Error"]</p>
+}
+
+<h2>Team Details</h2>
+
+<h3>@Model.Name</h3>
+
+<p>
+    <strong>Hackathon:</strong> @Model.Hackathon?.Title
+</p>
+
+<p>
+    <strong>Team Leader:</strong> @Model.Leader?.FullName
+</p>
+
+<p>
+    <strong>Invitation Code:</strong> @Model.InvitationCode
+</p>
+
+<h3>Team Members</h3>
+
+<hr />
+
+<h3>Project Submission</h3>
+
+@if (ViewBag.Submission != null)
+{
+    <p><strong>Project Title:</strong> @ViewBag.Submission.Title</p>
+
+    <p><strong>Abstract:</strong> @ViewBag.Submission.Abstract</p>
+
+    <p><strong>Technology Stack:</strong> @ViewBag.Submission.TechnologyStack</p>
+
+    <p>
+        <strong>GitHub Repository:</strong>
+        <a href="@ViewBag.Submission.RepoURL" target="_blank">
+            Open Repository
+        </a>
+    </p>
+
+    <p>
+        <strong>Demo:</strong>
+        <a href="@ViewBag.Submission.DemoURL" target="_blank">
+            Open Demo
+        </a>
+    </p>
+
+    <p><strong>Submitted At:</strong> @ViewBag.Submission.SubmittedAt</p>
+   <p>
+    <a asp-controller="Submission"
+       asp-action="Edit"
+       asp-route-teamId="@Model.Id">
+        Edit Project Submission
+    </a>
+</p>
+
+@if (Model.Hackathon != null &&
+     Model.Hackathon.SubmissionDeadline < DateTime.Now)
+{
+    <p style="color:red">
+        Editing is unavailable because the submission deadline has passed.
+    </p>
+}
+}
+else
+{
+    <p>Your team has not submitted a project yet.</p>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var member in Model.TeamMembers)
+        {
+            <tr>
+                <td>@member.User?.FullName</td>
+                <td>@member.User?.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="MyTeams">Back to My Teams</a>
+<p>
+    <a asp-controller="Submission"
+       asp-action="Create"
+       asp-route-teamId="@Model.Id">
+        Submit Project
+    </a>
+</p>
+@if (Model.Hackathon != null &&
+     Model.Hackathon.SubmissionDeadline < DateTime.Now)
+{
+    <p style="color:red">
+        Submission is closed because the submission deadline has passed.
+    </p>
+}
