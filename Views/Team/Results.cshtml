@@ -1,0 +1,99 @@
+@model List<UETHackHub.Models.Submission>
+
+@{
+    // Get the selected hackathon and its evaluations.
+    var hackathon = ViewBag.Hackathon as UETHackHub.Models.Hackathon;
+    var evaluations = ViewBag.Evaluations as List<UETHackHub.Models.Evaluation>;
+}
+
+<h2>Hackathon Results</h2>
+
+@if (hackathon != null)
+{
+    <h4>@hackathon.Title</h4>
+}
+
+@if (Model.Count == 0)
+{
+    <p>No project submissions are available.</p>
+}
+else
+{
+    // Calculate average scores for every project.
+    var projectResults = Model.Select(submission =>
+    {
+        var projectEvaluations = evaluations?
+            .Where(e => e.SubmissionId == submission.Id)
+            .ToList() ?? new List<UETHackHub.Models.Evaluation>();
+
+        double innovation = projectEvaluations.Count > 0
+            ? projectEvaluations.Average(e => e.Innovation) : 0;
+
+        double technical = projectEvaluations.Count > 0
+            ? projectEvaluations.Average(e => e.TechnicalExecution) : 0;
+
+        double presentation = projectEvaluations.Count > 0
+            ? projectEvaluations.Average(e => e.Presentation) : 0;
+
+        // Calculate the overall average across the three criteria.
+        double overall = projectEvaluations.Count > 0
+            ? (innovation + technical + presentation) / 3 : 0;
+
+        return new
+        {
+            Submission = submission,
+            EvaluationCount = projectEvaluations.Count,
+            Innovation = innovation,
+            Technical = technical,
+            Presentation = presentation,
+            Overall = overall
+        };
+    })
+    // Show evaluated projects first, highest scores at the top.
+    .OrderByDescending(p => p.EvaluationCount > 0)
+    .ThenByDescending(p => p.Overall)
+    .ToList();
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Rank</th>
+            <th>Team</th>
+            <th>Project</th>
+            <th>Innovation</th>
+            <th>Technical Execution</th>
+            <th>Presentation</th>
+            <th>Overall Score</th>
+        </tr>
+
+        @{
+            int rank = 0;
+            double? previousScore = null;
+        }
+
+        @foreach (var result in projectResults)
+        {
+            // Give projects with equal scores the same rank.
+            if (result.EvaluationCount > 0)
+            {
+                if (previousScore == null || result.Overall != previousScore.Value)
+                {
+                    rank++;
+                }
+
+                previousScore = result.Overall;
+            }
+
+            <tr>
+                <td>
+                    @(result.EvaluationCount > 0 ? rank.ToString() : "-")
+                </td>
+                <td>@result.Submission.Team?.Name</td>
+                <td>@result.Submission.Title</td>
+                <td>@result.Innovation.ToString("F2")</td>
+                <td>@result.Technical.ToString("F2")</td>
+                <td>@result.Presentation.ToString("F2")</td>
+                <td><strong>@result.Overall.ToString("F2")</strong></td>
+            </tr>
+        }
+    </table>
+}
