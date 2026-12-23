@@ -8,16 +8,13 @@ using UETHackHub.Models;
 
 namespace UETHackHub.Controllers
 {
-    // Only users with the Judge role can access this controller.
-    [Authorize(Roles = "Judge")]
-    public class JudgeController : Controller
+    [Authorize(Roles = "Participant")]
+    public class SubmissionController : Controller
     {
-        // Database connection and current-user management.
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
 
-        // Receive the required services through dependency injection.
-        public JudgeController(
+        public SubmissionController(
             ApplicationDbContext context,
             UserManager<ApplicationUser> userManager)
         {
@@ -25,76 +22,187 @@ namespace UETHackHub.Controllers
             _userManager = userManager;
         }
 
-        // Display hackathons assigned to the logged-in Judge.
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Create(int teamId)
         {
-            // Identify the currently logged-in user.
             var user = await _userManager.GetUserAsync(User);
 
             if (user == null)
                 return Challenge();
 
-            // Retrieve this Judge's assignments and related hackathon details.
-            var assignments = await _context.JudgeAssignments
-                .Include(ja => ja.Hackathon)
-                .Where(ja => ja.JudgeId == user.Id)
-                .ToListAsync();
+            bool isMember = await _context.TeamMembers
+                .AnyAsync(tm => tm.TeamId == teamId && tm.UserId == user.Id);
 
-            // Send the assignments to the Index view.
-            return View(assignments);
-
-
-        }
-
-        // Displays project submissions for a particular hackathon.
-
-        // Displays project submissions and their evaluation status.
-        public async Task<IActionResult> Projects(int hackathonId)
-        {
-            // Identify the currently logged-in Judge.
-            var user = await _userManager.GetUserAsync(User);
-
-            if (user == null)
-                return Challenge();
-
-            // Verify that this Judge is assigned to the requested hackathon.
-            bool isAssigned = await _context.JudgeAssignments
-                .AnyAsync(ja =>
-                    ja.HackathonId == hackathonId &&
-                    ja.JudgeId == user.Id);
-
-            if (!isAssigned)
+            if (!isMember)
                 return Forbid();
 
-            // Retrieve all project submissions for this hackathon.
-            var submissions = await _context.Submissions
-                .Include(s => s.Team)
-                .Where(s => s.Team != null &&
-                            s.Team.HackathonId == hackathonId)
-                .ToListAsync();
+            var team = await _context.Teams
+                .Include(t => t.Hackathon)
+                .FirstOrDefaultAsync(t => t.Id == teamId);
 
-            // Retrieve the current Judge's evaluations for these projects.
-            var evaluations = await _context.Evaluations
-                .Where(e => e.JudgeId == user.Id)
-                .ToListAsync();
+            if (team == null)
+                return NotFound();
 
-            // Pass evaluations to the view so it can display their status.
-            ViewBag.Evaluations = evaluations;
+            if (team.Hackathon!.SubmissionDeadline < DateTime.Now)
+            {
+                TempData["Error"] = "The submission deadline has passed.";
+                return RedirectToAction("Details", "Team", new { id = teamId });
+            }
 
-            return View(submissions);
+            bool alreadySubmitted = await _context.Submissions
+                .AnyAsync(s => s.TeamId == teamId);
+
+            if (alreadySubmitted)
+            {
+                TempData["Error"] = "Your team has already submitted its project.";
+                return RedirectToAction("Details", "Team", new { id = teamId });
+            }
+
+            ViewBag.TeamId = teamId;
+            ViewBag.TeamName = team.Name;
+
+            return View();
         }
 
-
-        // Open the evaluation form for a selected project submission.
         [HttpGet]
-        public async Task<IActionResult> Evaluate(int submissionId)
+        public async Task<IActionResult> Edit(int teamId)
         {
-            // Identify the currently logged-in Judge.
             var user = await _userManager.GetUserAsync(User);
 
             if (user == null)
                 return Challenge();
 
-            // Find the requested submission and its team's hackathon.
+            bool isMember = await _context.TeamMembers
+                .AnyAsync(tm => tm.TeamId == teamId && tm.UserId == user.Id);
+
+            if (!isMember)
+                return Forbid();
+
+            var team = await _context.Teams
+                .Include(t => t.Hackathon)
+                .FirstOrDefaultAsync(t => t.Id == teamId);
+
+            if (team == null)
+                return NotFound();
+
+            if (team.Hackathon!.SubmissionDeadline < DateTime.Now)
+            {
+                TempData["Error"] = "The submission deadline has passed. Editing is closed.";
+                return RedirectToAction("Details", "Team", new { id = teamId });
+            }
+
             var submission = await _context.Submissions
-                .Include(s => s.Team)
+                .FirstOrDefaultAsync(s => s.TeamId == teamId);
+
+            if (submission == null)
+                return NotFound();
+
+            return View(submission);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(Submission submission)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Challenge();
+
+            var team = await _context.Teams
+                .Include(t => t.Hackathon)
+                .FirstOrDefaultAsync(t => t.Id == submission.TeamId);
+
+            if (team == null)
+                return NotFound();
+
+            bool isMember = await _context.TeamMembers
+                .AnyAsync(tm => tm.TeamId == team.Id && tm.UserId == user.Id);
+
+            if (!isMember)
+                return Forbid();
+
+            if (team.Hackathon!.SubmissionDeadline < DateTime.Now)
+            {
+                TempData["Error"] = "The submission deadline has passed. Editing is closed.";
+                return RedirectToAction("Details", "Team", new { id = team.Id });
+            }
+
+            var existingSubmission = await _context.Submissions
+                .FirstOrDefaultAsync(s => s.TeamId == team.Id);
+
+            if (existingSubmission == null)
+                return NotFound();
+
+            if (!ModelState.IsValid)
+                return View(submission);
+
+            existingSubmission.Title = submission.Title;
+            existingSubmission.Abstract = submission.Abstract;
+            existingSubmission.TechnologyStack = submission.TechnologyStack;
+            existingSubmission.RepoURL = submission.RepoURL;
+            existingSubmission.DemoURL = submission.DemoURL;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Details", "Team", new { id = team.Id });
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Submission submission)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Challenge();
+
+            var team = await _context.Teams
+                .Include(t => t.Hackathon)
+                .FirstOrDefaultAsync(t => t.Id == submission.TeamId);
+
+            if (team == null)
+                return NotFound();
+
+            bool isMember = await _context.TeamMembers
+                .AnyAsync(tm =>
+                    tm.TeamId == team.Id &&
+                    tm.UserId == user.Id);
+
+            if (!isMember)
+                return Forbid();
+
+            if (team.Hackathon!.SubmissionDeadline < DateTime.Now)
+            {
+                ModelState.AddModelError("", "The submission deadline has passed.");
+            }
+
+            bool alreadySubmitted = await _context.Submissions
+                .AnyAsync(s => s.TeamId == team.Id);
+
+            if (alreadySubmitted)
+            {
+                ModelState.AddModelError("", "Your team has already submitted.");
+            }
+
+            submission.Id = 0;
+            submission.TeamId = team.Id;
+            submission.Team = null;
+            submission.SubmittedAt = DateTime.Now;
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.TeamId = team.Id;
+                ViewBag.TeamName = team.Name;
+                return View(submission);
+            }
+
+            _context.Submissions.Add(submission);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Details", "Team", new { id = team.Id });
+        }
+
+    }
+}
