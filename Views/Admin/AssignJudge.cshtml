@@ -1,0 +1,47 @@
+﻿
+@using UETHackHub.Models
+
+<h2>Assign Judge to Hackathon</h2>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color:green">@TempData["Success"]</p>
+}
+
+<form asp-action="AssignJudge" method="post">
+
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label>Select Hackathon</label>
+        <select name="hackathonId">
+            <option value="">-- Select Hackathon --</option>
+            @foreach (var hackathon in ViewBag.Hackathons)
+            {
+                <option value="@hackathon.Id">
+                    @hackathon.Title
+                </option>
+            }
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Select Judge</label>
+        <select name="judgeId">
+            <option value="">-- Select Judge --</option>
+            @foreach (var judge in ViewBag.Judges)
+            {
+                <option value="@judge.Id">
+                    @judge.FullName (@judge.Email)
+                </option>
+            }
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit">Assign Judge</button>
+
+</form>
