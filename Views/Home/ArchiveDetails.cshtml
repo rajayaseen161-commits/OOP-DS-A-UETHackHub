@@ -1,0 +1,80 @@
+﻿@model UETHackHub.Models.Hackathon
+
+@{
+    ViewData["Title"] = "Hackathon Details";
+}
+
+<div class="container mt-4">
+
+    <h2>@Model.Title</h2>
+
+    <hr />
+
+    @* Display the hackathon description. *@
+    <h4>About This Hackathon</h4>
+    <p>@Model.Description</p>
+
+    @* Display important dates. *@
+    <h4>Important Dates</h4>
+    <table class="table">
+        <tr>
+            <th>Start Date</th>
+            <td>@Model.StartDate.ToString("dd MMM yyyy")</td>
+        </tr>
+        <tr>
+            <th>End Date</th>
+            <td>@Model.EndDate.ToString("dd MMM yyyy")</td>
+        </tr>
+        <tr>
+            <th>Registration Deadline</th>
+            <td>@Model.RegistrationDeadline.ToString("dd MMM yyyy")</td>
+        </tr>
+        <tr>
+            <th>Submission Deadline</th>
+            <td>@Model.SubmissionDeadline.ToString("dd MMM yyyy")</td>
+        </tr>
+    </table>
+
+    @* Display the tracks offered in this hackathon. *@
+    <h4>Hackathon Tracks</h4>
+
+    @if (ViewBag.Tracks.Count == 0)
+    {
+        <p>No tracks were added.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var track in ViewBag.Tracks)
+            {
+                <li>
+                    <strong>@track.Name</strong> - @track.Description
+                </li>
+            }
+        </ul>
+    }
+
+    @* Show results only when the Admin has published them. *@
+    <h4>Results</h4>
+
+    @if (Model.ResultsPublished)
+    {
+        <p>Results have been published.</p>
+        <a asp-controller="Team"
+           asp-action="Results"
+           asp-route-hackathonId="@Model.Id">
+            View Leaderboard
+        </a>
+    }
+    else
+    {
+        <p>Results have not been published yet.</p>
+    }
+
+    <hr />
+
+    <a asp-controller="Home" asp-action="Archive">
+        Back to Archive
+    </a>
+
+</div>
