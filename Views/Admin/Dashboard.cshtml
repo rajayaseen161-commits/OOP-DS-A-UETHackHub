@@ -1,0 +1,51 @@
+﻿<h2>UETHackHub - Admin KPI Dashboard</h2>
+
+<hr />
+
+<h3>Platform Statistics</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Metric</th>
+        <th>Total</th>
+    </tr>
+
+    <tr>
+        <td>Total Hackathons</td>
+        <td>@ViewBag.TotalHackathons</td>
+    </tr>
+
+    <tr>
+        <td>Registered Participants</td>
+        <td>@ViewBag.TotalParticipants</td>
+    </tr>
+
+    <tr>
+        <td>Registered Judges</td>
+        <td>@ViewBag.TotalJudges</td>
+    </tr>
+
+    <tr>
+        <td>Total Teams</td>
+        <td>@ViewBag.TotalTeams</td>
+    </tr>
+
+    <tr>
+        <td>Project Submissions</td>
+        <td>@ViewBag.TotalSubmissions</td>
+    </tr>
+
+    <tr>
+        <td>Evaluated Projects</td>
+        <td>@ViewBag.EvaluatedProjects</td>
+    </tr>
+
+    <tr>
+        <td>Projects Awaiting Evaluation</td>
+        <td>@ViewBag.PendingEvaluations</td>
+    </tr>
+</table>
+
+<hr />
+
+<a asp-action="Index">Back to Admin Home</a>
