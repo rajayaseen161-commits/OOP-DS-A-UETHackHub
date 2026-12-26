@@ -1,0 +1,87 @@
+﻿
+@model IEnumerable<UETHackHub.Models.Hackathon>
+
+@{
+    ViewData["Title"] = "Manage Hackathons";
+}
+
+<div class="container mt-5">
+    <h2>Manage Hackathons</h2>
+
+    <a asp-action="CreateHackathon" class="btn btn-primary mb-3">
+        Create New Hackathon
+    </a>
+    <a asp-action="CreateTrack">Create New Track</a>
+    @* Opens the Admin KPI Dashboard. *@
+    <a asp-action="Dashboard" class="btn btn-info mb-3">
+        View KPI Dashboard
+    </a>
+    <a asp-action="Tracks">View All Tracks</a>
+    @* Opens the page where Admin assigns judges to hackathons *@
+<p>
+    <a asp-controller="Admin"
+       asp-action="AssignJudge">
+        Assign Judge to Hackathon
+    </a>
+    @* Opens the page for managing users with the Judge role. *@
+<p>
+    <a asp-controller="Admin"
+       asp-action="ManageJudges">
+        Manage Judges
+    </a>
+</p>
+</p>
+
+    @if (!Model.Any())
+    {
+        <p>No hackathons have been created yet.</p>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Max Team Size</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var hackathon in Model)
+                {
+                    <tr>
+                        <td>@hackathon.Title</td>
+                        <td>@hackathon.StartDate.ToString("dd MMM yyyy")</td>
+                        <td>@hackathon.EndDate.ToString("dd MMM yyyy")</td>
+                        <td>@hackathon.MaxTeamSize</td>
+                        <td>
+                            @(hackathon.IsPublished ? "Published" : "Draft")
+                        </td>
+                        <td>
+    <a asp-action="EditHackathon"
+       asp-route-id="@hackathon.Id"
+       class="btn btn-sm btn-warning">
+        Edit
+    </a>
+    <a asp-action="DeleteHackathon"
+   asp-route-id="@hackathon.Id"
+   class="btn btn-sm btn-danger">
+    Delete
+</a>
+                            @* Opens the results page for this hackathon. *@
+                            <a asp-action="Results"
+                               asp-route-hackathonId="@hackathon.Id"
+                               class="btn btn-sm btn-info">
+                                View Results
+                            </a>
+</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
