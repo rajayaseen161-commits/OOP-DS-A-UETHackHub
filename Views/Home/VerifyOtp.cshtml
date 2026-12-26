@@ -1,0 +1,46 @@
+﻿
+@model UETHackHub.Models.VerifyOtpViewModel
+
+@{
+    ViewData["Title"] = "Verify Email";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <h2 class="text-center mb-3">Verify Your Email</h2>
+
+    <p class="text-center">
+        We have sent a 6-digit verification code to your email.
+    </p>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-controller="Home" asp-action="VerifyOtp" method="post">
+
+        <input asp-for="Email" type="hidden" />
+
+        <div class="mb-3">
+            <label asp-for="OTP" class="form-label">
+                Enter Verification Code
+            </label>
+
+            <input asp-for="OTP"
+                   class="form-control"
+                   maxlength="6"
+                   placeholder="Enter 6-digit OTP" />
+
+            <span asp-validation-for="OTP"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Verify Email
+        </button>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
