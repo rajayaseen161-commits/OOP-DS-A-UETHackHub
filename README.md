@@ -1,2 +1,2 @@
-# OOP-DS-A-UETHackHub
-University Hackathon Management Platform — OOP Lab Project
+# UETHackHub_pracitce
+pracitce of the orignal sem 2 project

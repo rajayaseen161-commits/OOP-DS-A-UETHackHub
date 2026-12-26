@@ -1,0 +1,20 @@
+﻿<h2>Join a Team</h2>
+
+<form asp-action="Join" method="post">
+
+    <div>
+        <label for="invitationCode">Invitation Code</label>
+
+        <input type="text"
+               id="invitationCode"
+               name="invitationCode"
+               placeholder="Enter invitation code" />
+    </div>
+
+    <br />
+
+    <button type="submit">Join Team</button>
+
+    <div asp-validation-summary="All"></div>
+
+</form>

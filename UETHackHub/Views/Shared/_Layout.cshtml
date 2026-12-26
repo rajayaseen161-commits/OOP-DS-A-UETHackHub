@@ -1,0 +1,157 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UETHackHub</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+            <div class="container-fluid px-4">
+                @* UET logo and website name, both linking to the homepage. *@
+                    <a class="navbar-brand d-flex align-items-center"
+                       asp-controller="Home" asp-action="Index">
+
+                        <img src="~/images/uet-logo.png"
+                             alt="UET Lahore Logo"
+                             style="height:45px; width:auto; margin-right:10px;" />
+
+                        UET<span>HackHub</span>
+                    </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            @* Opens the public hackathon listing page. *@
+                    <a class="nav-link"
+                       asp-controller="Home"
+                       asp-action="Hackathons">
+                        Hackathons
+                    </a>
+                        </li>
+                        <li class="nav-item">
+                            @* Returns to the homepage and opens its How It Works section. *@
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index"
+                           asp-fragment="how-it-works">
+                            How It Works
+                        </a>
+                        </li>
+                        @* Opens the public archive of completed hackathons. *@
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Archive">
+                                  Archive
+                             </a>
+                        </li>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+
+                            @* Show Admin navigation only to Admin users. *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Index">
+                                        Admin Panel
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">
+                                        KPI Dashboard
+                                    </a>
+                                </li>
+                            }
+
+                            @* Show Participant navigation only to Participants. *@
+                            @if (User.IsInRole("Participant"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Team" asp-action="MyTeams">
+                                        My Teams
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Team" asp-action="PublishedResults">
+                                        Results
+                                    </a>
+                                </li>
+                            }
+
+                            @* Show Judge navigation only to Judges. *@
+                            @if (User.IsInRole("Judge"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Judge" asp-action="Index">
+                                        Judge Panel
+                                    </a>
+                                </li>
+                            }
+
+
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                @User.Identity.Name
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form asp-controller="Home" asp-action="Logout" method="post">
+                                <button type="submit" class="nav-link btn btn-link">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Login">
+                                Login
+                            </a>
+                        </li>
+
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Home" asp-action="Register">
+            Register
+        </a>
+    </li>
+}
+                    </ul>
+ 
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container-fluid px-4">
+            <p>© 2026 UETHackHub · Made for innovators at UET Lahore.</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

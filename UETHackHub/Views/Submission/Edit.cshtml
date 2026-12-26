@@ -1,0 +1,55 @@
+﻿
+@model UETHackHub.Models.Submission
+
+<h2>Edit Project Submission</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="TeamId" />
+
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label asp-for="Title">Project Title</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Abstract">Project Abstract</label>
+        <textarea asp-for="Abstract" rows="5"></textarea>
+        <span asp-validation-for="Abstract"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="TechnologyStack">Technology Stack</label>
+        <input asp-for="TechnologyStack" />
+        <span asp-validation-for="TechnologyStack"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="RepoURL">GitHub Repository URL</label>
+        <input asp-for="RepoURL" />
+        <span asp-validation-for="RepoURL"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="DemoURL">Demo URL</label>
+        <input asp-for="DemoURL" />
+        <span asp-validation-for="DemoURL"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Save Changes</button>
+
+</form>

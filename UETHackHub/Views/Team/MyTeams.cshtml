@@ -1,0 +1,41 @@
+﻿@model IEnumerable<UETHackHub.Models.Team>
+
+<h2>My Teams</h2>
+
+<p>
+    <a asp-action="Create">Create New Team</a>
+    <a asp-action="Join">Join Existing Team</a>
+    <a asp-action="PublishedResults">View Published Results</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>You haven't joined any teams yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Team Name</th>
+                <th>Hackathon</th>
+                <th>Invitation Code</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var team in Model)
+            {
+                <tr>
+                    <td>@team.Name</td>
+                    <td>@team.Hackathon?.Title</td>
+                    <td>@team.InvitationCode</td>
+                    <td>
+    <a asp-action="Details" asp-route-id="@team.Id">View Details</a>
+</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

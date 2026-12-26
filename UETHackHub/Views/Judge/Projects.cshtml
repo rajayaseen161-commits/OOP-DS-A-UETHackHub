@@ -1,0 +1,76 @@
+﻿@model List<UETHackHub.Models.Submission>
+
+@{
+    // Get the current Judge's evaluations from the controller.
+    var evaluations = ViewBag.Evaluations as List<UETHackHub.Models.Evaluation>;
+}
+
+<h2>Hackathon Projects</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No projects have been submitted for this hackathon yet.</p>
+}
+else
+{
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Team</th>
+            <th>Project Title</th>
+            <th>Abstract</th>
+            <th>Technology Stack</th>
+            <th>GitHub</th>
+            <th>Demo</th>
+            <th>Evaluation Status</th>
+        </tr>
+
+        @foreach (var submission in Model)
+        {
+            // Check whether the current Judge has evaluated this project.
+            var evaluation = evaluations?.FirstOrDefault(
+                e => e.SubmissionId == submission.Id);
+
+            <tr>
+                <td>@submission.Team?.Name</td>
+                <td>@submission.Title</td>
+                <td>@submission.Abstract</td>
+                <td>@submission.TechnologyStack</td>
+
+                <td>
+                    <a href="@submission.RepoURL" target="_blank">
+                        Open Repository
+                    </a>
+                </td>
+
+                <td>
+                    <a href="@submission.DemoURL" target="_blank">
+                        Open Demo
+                    </a>
+                </td>
+
+                <td>
+                    @if (evaluation != null)
+                    {
+                        <span>Evaluated</span>
+                        <br />
+                        <a asp-controller="Judge"
+                           asp-action="Evaluate"
+                           asp-route-submissionId="@submission.Id">
+                            Edit Evaluation
+                        </a>
+                    }
+                    else
+                    {
+                        <span>Not Evaluated</span>
+                        <br />
+                        <a asp-controller="Judge"
+                           asp-action="Evaluate"
+                           asp-route-submissionId="@submission.Id">
+                            Evaluate
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}
