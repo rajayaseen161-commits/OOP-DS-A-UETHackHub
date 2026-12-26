@@ -63,3 +63,55 @@ namespace UETHackHub.Services
                 "This code expires in 5 minutes."
             );
         }
+
+        
+        public async Task<bool> VerifyOtpAsync(ApplicationUser user, string otp)
+        {
+            var verificationCode = await _context.EmailVerificationCodes
+                .Where(c => c.UserId == user.Id && !c.IsUsed)
+                .OrderByDescending(c => c.Id)
+                .FirstOrDefaultAsync();
+
+            if (verificationCode == null)
+            {
+                return false;
+            }
+
+            if (verificationCode.ExpiresAtUtc < DateTime.UtcNow)
+            {
+                verificationCode.IsUsed = true;
+                await _context.SaveChangesAsync();
+                return false;
+            }
+
+            var result = _passwordHasher.VerifyHashedPassword(
+                user,
+                verificationCode.CodeHash,
+                otp
+            );
+
+            if (result == PasswordVerificationResult.Failed)
+            {
+                return false;
+            }
+
+
+            verificationCode.IsUsed = true;
+
+            user.EmailConfirmed = true;
+
+            var updateResult = await _userManager.UpdateAsync(user);
+
+
+            if (!updateResult.Succeeded)
+            {
+                return false;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+    }
+}
