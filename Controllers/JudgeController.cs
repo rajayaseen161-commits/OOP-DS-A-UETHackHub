@@ -130,3 +130,80 @@ namespace UETHackHub.Controllers
             });
         }
 
+        // Save a new evaluation or update an existing one.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Evaluate(Evaluation evaluation)
+        {
+            // Identify the currently logged-in Judge.
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Challenge();
+
+            // Find the submission being evaluated.
+            var submission = await _context.Submissions
+                .Include(s => s.Team)
+                .FirstOrDefaultAsync(s => s.Id == evaluation.SubmissionId);
+
+            if (submission == null || submission.Team == null)
+                return NotFound();
+
+            // Confirm that this Judge is assigned to the hackathon.
+            bool isAssigned = await _context.JudgeAssignments
+                .AnyAsync(ja =>
+                    ja.HackathonId == submission.Team.HackathonId &&
+                    ja.JudgeId == user.Id);
+
+            if (!isAssigned)
+                return Forbid();
+
+            // Set the Judge ID using the currently logged-in Judge.
+            evaluation.JudgeId = user.Id;
+
+            // The form does not send JudgeId, so remove its automatic
+            // required-field validation error.
+            ModelState.Remove(nameof(evaluation.JudgeId));
+
+            // Validate the remaining fields.
+            if (!ModelState.IsValid)
+                return View(evaluation);
+
+            // Find an existing evaluation by this Judge for this submission.
+            var existingEvaluation = await _context.Evaluations
+                .FirstOrDefaultAsync(e =>
+                    e.SubmissionId == evaluation.SubmissionId &&
+                    e.JudgeId == user.Id);
+
+            if (existingEvaluation == null)
+            {
+                // Create a new evaluation and associate it with the logged-in Judge.
+                evaluation.JudgeId = user.Id;
+                evaluation.EvaluatedAt = DateTime.Now;
+
+                _context.Evaluations.Add(evaluation);
+            }
+            else
+            {
+                // Update the existing evaluation instead of creating a duplicate.
+                existingEvaluation.Innovation = evaluation.Innovation;
+                existingEvaluation.TechnicalExecution = evaluation.TechnicalExecution;
+                existingEvaluation.Presentation = evaluation.Presentation;
+                existingEvaluation.Feedback = evaluation.Feedback;
+                existingEvaluation.EvaluatedAt = DateTime.Now;
+            }
+
+            // Save the evaluation in the database.
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Evaluation saved successfully.";
+
+            // Return to the project's list.
+            return RedirectToAction("Projects", new
+            {
+                hackathonId = submission.Team.HackathonId
+            });
+        }
+
+    }
+}
