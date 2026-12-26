@@ -1,0 +1,73 @@
+﻿@model List<UETHackHub.Models.Hackathon>
+
+@{
+    ViewData["Title"] = "Hackathon Archive";
+}
+
+<h2>Hackathon Archive</h2>
+
+@* Search completed hackathons by title. *@
+<form asp-action="Archive" method="get">
+    <input type="text"
+           name="searchTerm"
+           value="@ViewBag.SearchTerm"
+           placeholder="Search by hackathon title" />
+
+    <button type="submit">Search</button>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>No completed hackathons found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Results</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var hackathon in Model)
+            {
+                <tr>
+                    <td>@hackathon.Title</td>
+                    <td>@hackathon.Description</td>
+                    <td>@hackathon.StartDate.ToString("dd MMM yyyy")</td>
+                    <td>@hackathon.EndDate.ToString("dd MMM yyyy")</td>
+
+                    <td>
+                        @if (hackathon.ResultsPublished)
+                        {
+                            @* Opens the published leaderboard. *@
+                            <a asp-controller="Team"
+                               asp-action="Results"
+                               asp-route-hackathonId="@hackathon.Id">
+                                View Results
+                            </a>
+                        }
+                        else
+                        {
+                            <span>Not published</span>
+                        }
+                    </td>
+                    @* Opens the details page for this hackathon. *@
+                    <td>
+                        <a asp-controller="Home"
+                           asp-action="ArchiveDetails"
+                           asp-route-id="@hackathon.Id">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
