@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewData["Title"] = "Choose Verification Method";
+    var email = ViewBag.Email as string;
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <h2 class="text-center mb-3">Verify Your Email</h2>
+
+    <p class="text-center">
+        Choose how you want to verify your UET email address.
+    </p>
+
+    <div class="mb-3">
+    <form asp-controller="Home" asp-action="SendOtp" method="post">
+        <input type="hidden" name="email" value="@email" />
+        <button type="submit" class="btn btn-primary w-100">
+            Verify using OTP
+        </button>
+    </form>
+</div>
+
+<div>
+    <form asp-controller="Home" asp-action="SendVerificationLink" method="post">
+        <input type="hidden" name="email" value="@email" />
+        <button type="submit" class="btn btn-secondary w-100">
+            Verify using Email Link
+        </button>
+    </form>
+</div>
+
+</div>
