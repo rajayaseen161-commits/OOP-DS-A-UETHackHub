@@ -2,99 +2,84 @@
     ViewData["Title"] = "Home";
 }
 
-<section class="hero-section">
-    <div class="container">
-        <div class="hero-content">
-            <span class="hero-tag">🚀 Built for innovators at UET</span>
+<div class="container mt-5">
 
-            <h1>
-                Think Big.<br />
-                <span>Build Together.</span><br />
-                Hack the Future.
-            </h1>
+    <div class="text-center py-5">
+        <h1>Welcome to UETHackHub</h1>
 
-            <p>
-                Discover hackathons, form teams, showcase your projects,
-                and compete with the brightest minds at UET.
-            </p>
+        <h3>Discover. Collaborate. Innovate.</h3>
 
-            <div class="hero-buttons">
-                <a href="#events" class="btn btn-primary btn-lg">
-                    Explore Hackathons →
-                </a>
-                <a href="#how-it-works" class="btn btn-outline-light btn-lg">
-                    How It Works
-                </a>
-            </div>
-        </div>
+        <p class="mt-3">
+            A platform for UET students to participate in hackathons,
+            build teams, submit projects and compete.
+        </p>
 
-        <div class="hero-decoration">
-            <div class="code-card">
-                <div class="code-dots">● ● ●</div>
-                <pre><span class="code-purple">public class</span> <span class="code-yellow">Innovation</span>
-{
-    <span class="code-purple">public void</span> BuildFuture()
-    {
-        Think();
-        Collaborate();
-        Create();
-    }
-}</pre>
-            </div>
-        </div>
+        @* Opens the public hackathon listing page. *@
+        <a asp-controller="Home"
+           asp-action="Hackathons"
+           class="btn btn-primary mt-3">
+            Explore Hackathons
+        </a>
+
+        <a href="/Home/Register" class="btn btn-outline-primary mt-3">
+            Register
+        </a>
     </div>
-</section>
 
-<section class="features-section" id="how-it-works">
-    <div class="container">
-        <div class="section-heading">
-            <span class="section-tag">YOUR HACKATHON JOURNEY</span>
-            <h2>Everything you need to compete.</h2>
-            <p>One platform. From your first idea to the final leaderboard.</p>
-        </div>
+    @* Explains the basic workflow of UET HackHub. *@
+    <section id="how-it-works" class="container mt-5 mb-5">
 
-        <div class="row g-4">
+        <h2>How It Works</h2>
+
+        <div class="row mt-4">
+
             <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">🏆</div>
-                    <h3>Discover Events</h3>
-                    <p>Find upcoming hackathons, explore tracks, and register for competitions.</p>
-                </div>
+                <h5>1. Join a Hackathon</h5>
+                <p>Explore published hackathons and register your team.</p>
             </div>
 
             <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>Build Your Team</h3>
-                    <p>Bring your ideas to life by creating a team and inviting your friends.</p>
-                </div>
+                <h5>2. Build and Submit</h5>
+                <p>Create a team, collaborate on your project, and submit it before the deadline.</p>
             </div>
 
             <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>Showcase Projects</h3>
-                    <p>Submit your work, receive feedback, and compete for the top position.</p>
-                </div>
+                <h5>3. Get Evaluated</h5>
+                <p>Judges evaluate projects, and published results reveal the leaderboard.</p>
             </div>
-        </div>
-    </div>
-</section>
 
-<section class="events-section" id="events">
-    <div class="container">
-        <div class="events-content">
-            <span class="section-tag">THE NEXT BIG THING STARTS HERE</span>
-            <h2>Ready to build something amazing?</h2>
-            <p>UETHackHub is your gateway to innovation, collaboration, and competition.</p>
-            <a href="#join" class="btn btn-primary btn-lg">Get Started →</a>
         </div>
-    </div>
-</section>
 
-<section class="join-section" id="join">
-    <div class="container text-center">
-        <h2>Your next hackathon adventure is coming.</h2>
-        <p>Registration and account features are coming soon.</p>
+    </section>
+
+    <hr />
+
+    <h2 class="text-center mb-4">What Can You Do?</h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-3">
+            <h4>Discover Hackathons</h4>
+            <p>Explore competitions and participate in events.</p>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <h4>Build Teams</h4>
+            <p>Create teams and invite other students.</p>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <h4>Submit Projects</h4>
+            <p>Showcase your work and compete with others.</p>
+        </div>
+
     </div>
-</section>
+
+    <hr />
+
+    <div class="text-center py-4" id="hackathons">
+        <h2>Ready to Participate?</h2>
+        <p>Join UETHackHub and start your hackathon journey.</p>
+    </div>
+
+</div>
