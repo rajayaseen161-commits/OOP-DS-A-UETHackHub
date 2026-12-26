@@ -1,0 +1,44 @@
+﻿@model UETHackHub.Models.Track
+
+<h2>Create Track</h2>
+
+<form asp-action="CreateTrack" method="post">
+
+    <div>
+        <label asp-for="Name">Track Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="HackathonId">Select Hackathon</label>
+
+        <select asp-for="HackathonId">
+            <option value="">-- Select Hackathon --</option>
+
+            @foreach (var hackathon in ViewBag.Hackathons)
+            {
+                <option value="@hackathon.Id">
+                    @hackathon.Title
+                </option>
+            }
+        </select>
+
+        <span asp-validation-for="HackathonId"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Create Track</button>
+
+</form>
