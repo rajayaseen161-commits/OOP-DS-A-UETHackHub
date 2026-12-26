@@ -1,0 +1,33 @@
+﻿@model IEnumerable<UETHackHub.Models.Track>
+
+<h2>All Tracks</h2>
+
+<p>
+    <a asp-action="CreateTrack">Create New Track</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Track Name</th>
+            <th>Description</th>
+            <th>Hackathon</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var track in Model)
+        {
+            <tr>
+                <td>@track.Name</td>
+                <td>@track.Description</td>
+                <td>@track.Hackathon?.Title</td>
+                <td>
+    <a asp-action="EditTrack" asp-route-id="@track.Id">Edit</a>
+    <a asp-action="DeleteTrack" asp-route-id="@track.Id">Delete</a>
+</td>
+            </tr>
+        }
+    </tbody>
+</table>
