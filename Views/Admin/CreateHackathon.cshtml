@@ -1,0 +1,67 @@
+﻿
+@model UETHackHub.Models.Hackathon
+
+@{
+    ViewData["Title"] = "Create Hackathon";
+}
+
+<div class="container mt-5" style="max-width: 650px;">
+    <h2 class="mb-4">Create Hackathon</h2>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-action="CreateHackathon" method="post">
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" type="datetime-local" class="form-control" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RegistrationDeadline" class="form-label"></label>
+            <input asp-for="RegistrationDeadline" type="datetime-local" class="form-control" />
+            <span asp-validation-for="RegistrationDeadline" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SubmissionDeadline" class="form-label"></label>
+            <input asp-for="SubmissionDeadline" type="datetime-local" class="form-control" />
+            <span asp-validation-for="SubmissionDeadline" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MaxTeamSize" class="form-label"></label>
+            <input asp-for="MaxTeamSize" type="number" min="1" max="4" class="form-control" />
+            <span asp-validation-for="MaxTeamSize" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create Hackathon
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
