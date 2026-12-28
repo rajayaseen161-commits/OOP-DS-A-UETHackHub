@@ -1,34 +1,55 @@
 ﻿@model List<UETHackHub.Models.Hackathon>
 
-<h2>Published Hackathon Results</h2>
-
-@if (Model.Count == 0)
-{
-    <p>No hackathon results have been published yet.</p>
+@{
+    ViewData["Title"] = "Published Hackathon Results";
 }
-else
-{
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Hackathon</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-            <th>Results</th>
-        </tr>
 
-        @foreach (var hackathon in Model)
-        {
-            <tr>
-                <td>@hackathon.Title</td>
-                <td>@hackathon.StartDate.ToString("dd MMM yyyy")</td>
-                <td>@hackathon.EndDate.ToString("dd MMM yyyy")</td>
-                <td>
-                    <a asp-action="Results"
-                       asp-route-hackathonId="@hackathon.Id">
-                        View Leaderboard
-                    </a>
-                </td>
-            </tr>
-        }
-    </table>
-}
+<div class="uh-container">
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Official Leaderboards</span>
+            <h1 class="uh-page-title">Published Hackathon Results</h1>
+            <p class="uh-page-subtitle">Explore final rankings and scoring breakdowns from completed events.</p>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="uh-empty">
+            <h3>No hackathon results have been published yet</h3>
+            <p>Once judges complete evaluations and organizers publish standings, leaderboards will appear here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th>Hackathon</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th class="uh-num">Results</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var hackathon in Model)
+                    {
+                        <tr>
+                            <td class="uh-row-title">@hackathon.Title</td>
+                            <td class="uh-mono text-nowrap">@hackathon.StartDate.ToString("dd MMM yyyy")</td>
+                            <td class="uh-mono text-nowrap">@hackathon.EndDate.ToString("dd MMM yyyy")</td>
+                            <td class="uh-num">
+                                <a asp-action="Results"
+                                   asp-route-hackathonId="@hackathon.Id"
+                                   class="btn btn-sm btn-primary">
+                                    View Leaderboard
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,179 +1,233 @@
 ﻿@model List<UETHackHub.Models.Submission>
 
 @{
+    ViewData["Title"] = "Hackathon Results";
     // Get the selected hackathon and its evaluations from the controller.
     var hackathon = ViewBag.Hackathon as UETHackHub.Models.Hackathon;
     var evaluations = ViewBag.Evaluations as List<UETHackHub.Models.Evaluation>;
 }
 
-<h2>Hackathon Results</h2>
+<div class="uh-container">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Results</span>
+    </nav>
 
-@if (hackathon != null)
-{
-    <h4>@hackathon.Title</h4>
-
-    @* Display the current publication status. *@
-    <p>
-        Results Status:
-        <strong>
-            @(hackathon.ResultsPublished ? "Published" : "Not Published")
-        </strong>
-    </p>
-
-    @* Allow Admin to publish or unpublish results. *@
-    <form asp-controller="Admin"
-          asp-action="ToggleResultsPublication"
-          method="post">
-
-        <input type="hidden"
-               name="hackathonId"
-               value="@hackathon.Id" />
-
-        @if (hackathon.ResultsPublished)
-        {
-            <button type="submit" class="btn btn-danger">
-                Unpublish Results
-            </button>
-        }
-        else
-        {
-            <button type="submit" class="btn btn-success">
-                Publish Results
-            </button>
-        }
-    </form>
-}
-
-@* Display success messages after publishing or unpublishing. *@
-@if (TempData["Success"] != null)
-{
-    <p class="text-success">@TempData["Success"]</p>
-}
-
-@if (Model.Count == 0)
-{
-    <p>No project submissions are available.</p>
-}
-else
-{
-    // Calculate scores for every submitted project.
-    var projectResults = Model.Select(submission =>
-    {
-        var projectEvaluations = evaluations?
-            .Where(e => e.SubmissionId == submission.Id)
-            .ToList() ?? new List<UETHackHub.Models.Evaluation>();
-
-        double innovationAverage = projectEvaluations.Count > 0
-            ? projectEvaluations.Average(e => e.Innovation) : 0;
-
-        double technicalAverage = projectEvaluations.Count > 0
-            ? projectEvaluations.Average(e => e.TechnicalExecution) : 0;
-
-        double presentationAverage = projectEvaluations.Count > 0
-            ? projectEvaluations.Average(e => e.Presentation) : 0;
-
-        // Overall score is the average of the three criteria.
-        double overallScore = projectEvaluations.Count > 0
-            ? (innovationAverage + technicalAverage + presentationAverage) / 3
-            : 0;
-
-        return new
-        {
-            Submission = submission,
-            EvaluationCount = projectEvaluations.Count,
-            Innovation = innovationAverage,
-            Technical = technicalAverage,
-            Presentation = presentationAverage,
-            Overall = overallScore
-        };
-    })
-    // Evaluated projects come first, ordered by highest score.
-    .OrderByDescending(p => p.EvaluationCount > 0)
-    .ThenByDescending(p => p.Overall)
-    .ToList();
-
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Rank</th>
-            <th>Team</th>
-            <th>Project</th>
-            <th>Evaluations</th>
-            <th>Innovation</th>
-            <th>Technical Execution</th>
-            <th>Presentation</th>
-            <th>Overall Score</th>
-        </tr>
-
-        @{
-            int rank = 0;
-            double? previousScore = null;
-        }
-
-        @foreach (var result in projectResults)
-        {
-            // Give equal scores the same rank.
-            if (result.EvaluationCount > 0)
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Official Standings</span>
+            <h1 class="uh-page-title">Hackathon Results</h1>
+            @if (hackathon != null)
             {
-                if (previousScore == null || result.Overall != previousScore.Value)
-                {
-                    rank++;
-                }
-
-                previousScore = result.Overall;
+                <p class="uh-page-subtitle">
+                    <strong class="text-white">@hackathon.Title</strong>
+                    <span aria-hidden="true"> · </span>
+                    Results Status:
+                    @if (hackathon.ResultsPublished)
+                    {
+                        <span class="uh-status uh-status--success">Published</span>
+                    }
+                    else
+                    {
+                        <span class="uh-status uh-status--warning">Not Published</span>
+                    }
+                </p>
             }
+        </div>
 
-            <tr>
-                <td>
-                    @(result.EvaluationCount > 0 ? rank.ToString() : "-")
-                </td>
-                <td>@result.Submission.Team?.Name</td>
-                <td>@result.Submission.Title</td>
-                <td>@result.EvaluationCount</td>
-                <td>@result.Innovation.ToString("F2")</td>
-                <td>@result.Technical.ToString("F2")</td>
-                <td>@result.Presentation.ToString("F2")</td>
-                <td><strong>@result.Overall.ToString("F2")</strong></td>
-            </tr>
-        }
-    </table>
-}
+        <div class="uh-actions">
+            @if (hackathon != null)
+            {
+                @* Allow Admin to publish or unpublish results. *@
+                <form asp-controller="Admin"
+                      asp-action="ToggleResultsPublication"
+                      method="post"
+                      class="m-0">
+                    <input type="hidden" name="hackathonId" value="@hackathon.Id" />
 
-<hr />
+                    @if (hackathon.ResultsPublished)
+                    {
+                        <button type="submit" class="btn btn-danger">
+                            Unpublish Results
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-success">
+                            Publish Results
+                        </button>
+                    }
+                </form>
+            }
+            <a asp-action="Index" class="btn btn-secondary">Back to Admin Home</a>
+        </div>
+    </div>
 
-<h3>Individual Judge Evaluations</h3>
+    @* Display success messages after publishing or unpublishing. *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="uh-alert uh-alert--success">@TempData["Success"]</div>
+    }
 
-@if (evaluations == null || evaluations.Count == 0)
-{
-    <p>No evaluations have been submitted yet.</p>
-}
-else
-{
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Project</th>
-            <th>Judge</th>
-            <th>Innovation</th>
-            <th>Technical Execution</th>
-            <th>Presentation</th>
-            <th>Feedback</th>
-            <th>Evaluation Date</th>
-        </tr>
-
-        @foreach (var evaluation in evaluations)
+    @if (Model.Count == 0)
+    {
+        <div class="uh-empty">
+            <h3>No project submissions are available</h3>
+            <p>Once teams submit projects, scores and rankings will appear here.</p>
+        </div>
+    }
+    else
+    {
+        // Calculate scores for every submitted project.
+        var projectResults = Model.Select(submission =>
         {
-            // Find the project title using its submission ID.
-            var project = Model.FirstOrDefault(
-                s => s.Id == evaluation.SubmissionId);
+            var projectEvaluations = evaluations?
+                .Where(e => e.SubmissionId == submission.Id)
+                .ToList() ?? new List<UETHackHub.Models.Evaluation>();
 
-            <tr>
-                <td>@project?.Title</td>
-                <td>@(evaluation.Judge?.FullName ?? "Unknown Judge")</td>
-                <td>@evaluation.Innovation</td>
-                <td>@evaluation.TechnicalExecution</td>
-                <td>@evaluation.Presentation</td>
-                <td>@evaluation.Feedback</td>
-                <td>@evaluation.EvaluatedAt.ToString("dd MMM yyyy")</td>
-            </tr>
+            double innovationAverage = projectEvaluations.Count > 0
+                ? projectEvaluations.Average(e => e.Innovation) : 0;
+
+            double technicalAverage = projectEvaluations.Count > 0
+                ? projectEvaluations.Average(e => e.TechnicalExecution) : 0;
+
+            double presentationAverage = projectEvaluations.Count > 0
+                ? projectEvaluations.Average(e => e.Presentation) : 0;
+
+            // Overall score is the average of the three criteria.
+            double overallScore = projectEvaluations.Count > 0
+                ? (innovationAverage + technicalAverage + presentationAverage) / 3
+                : 0;
+
+            return new
+            {
+                Submission = submission,
+                EvaluationCount = projectEvaluations.Count,
+                Innovation = innovationAverage,
+                Technical = technicalAverage,
+                Presentation = presentationAverage,
+                Overall = overallScore
+            };
+        })
+        // Evaluated projects come first, ordered by highest score.
+        .OrderByDescending(p => p.EvaluationCount > 0)
+        .ThenByDescending(p => p.Overall)
+        .ToList();
+
+        var podiumItems = projectResults.Where(p => p.EvaluationCount > 0).Take(3).ToList();
+        if (podiumItems.Count > 0)
+        {
+            <div class="uh-podium-grid">
+                @for (int i = 0; i < podiumItems.Count; i++)
+                {
+                    var item = podiumItems[i];
+                    int place = i + 1;
+                    <div class="uh-podium-card uh-podium-card--@place">
+                        <span class="uh-rank-label uh-rank-@place">Rank #@place</span>
+                        <div class="h5 mb-0">@item.Submission.Title</div>
+                        <div class="uh-muted small">@item.Submission.Team?.Name</div>
+                        <div class="uh-podium-score">@item.Overall.ToString("F2")</div>
+                    </div>
+                }
+            </div>
         }
-    </table>
-}
+
+        <div class="uh-table-wrap mb-5">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th class="uh-num">Rank</th>
+                        <th>Team</th>
+                        <th>Project</th>
+                        <th class="uh-num">Evaluations</th>
+                        <th class="uh-num">Innovation</th>
+                        <th class="uh-num">Technical Execution</th>
+                        <th class="uh-num">Presentation</th>
+                        <th class="uh-num">Overall Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int rank = 0;
+                        double? previousScore = null;
+                    }
+
+                    @foreach (var result in projectResults)
+                    {
+                        // Give equal scores the same rank.
+                        if (result.EvaluationCount > 0)
+                        {
+                            if (previousScore == null || result.Overall != previousScore.Value)
+                            {
+                                rank++;
+                            }
+
+                            previousScore = result.Overall;
+                        }
+
+                        <tr>
+                            <td class="uh-num fw-bold @(result.EvaluationCount > 0 && rank <= 3 ? $"uh-rank-{rank}" : "")">
+                                @(result.EvaluationCount > 0 ? rank.ToString() : "-")
+                            </td>
+                            <td>@result.Submission.Team?.Name</td>
+                            <td class="uh-row-title">@result.Submission.Title</td>
+                            <td class="uh-num">@result.EvaluationCount</td>
+                            <td class="uh-num">@result.Innovation.ToString("F2")</td>
+                            <td class="uh-num">@result.Technical.ToString("F2")</td>
+                            <td class="uh-num">@result.Presentation.ToString("F2")</td>
+                            <td class="uh-num fw-bold" style="color: var(--uh-cyan);">@result.Overall.ToString("F2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <hr class="uh-divider" />
+
+    <h2 class="h4 mb-3">Individual Judge Evaluations</h2>
+
+    @if (evaluations == null || evaluations.Count == 0)
+    {
+        <div class="uh-empty">
+            <h3>No evaluations have been submitted yet</h3>
+            <p>Judge scores and written feedback will appear here once submitted.</p>
+        </div>
+    }
+    else
+    {
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Judge</th>
+                        <th class="uh-num">Innovation</th>
+                        <th class="uh-num">Technical Execution</th>
+                        <th class="uh-num">Presentation</th>
+                        <th>Feedback</th>
+                        <th>Evaluation Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var evaluation in evaluations)
+                    {
+                        // Find the project title using its submission ID.
+                        var project = Model.FirstOrDefault(s => s.Id == evaluation.SubmissionId);
+
+                        <tr>
+                            <td class="uh-row-title">@project?.Title</td>
+                            <td>@(evaluation.Judge?.FullName ?? "Unknown Judge")</td>
+                            <td class="uh-num">@evaluation.Innovation</td>
+                            <td class="uh-num">@evaluation.TechnicalExecution</td>
+                            <td class="uh-num">@evaluation.Presentation</td>
+                            <td class="uh-row-clamp">@evaluation.Feedback</td>
+                            <td class="uh-mono text-nowrap">@evaluation.EvaluatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

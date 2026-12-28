@@ -32,7 +32,7 @@ namespace UETHackHub.Services
 
             // Promote our development account to Admin
             var admin = await _userManager.FindByEmailAsync(
-                "2026sds10@student.uet.edu.pk");
+                "2026sds9@student.uet.edu.pk");
 
             if (admin != null &&
                 !await _userManager.IsInRoleAsync(admin, "Admin"))

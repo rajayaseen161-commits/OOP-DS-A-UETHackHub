@@ -1,27 +1,36 @@
-﻿
-@model UETHackHub.Models.Hackathon
+﻿@model UETHackHub.Models.Hackathon
 
 @{
     ViewData["Title"] = "Delete Hackathon";
 }
 
-<div class="container mt-5">
-    <h2>Delete Hackathon</h2>
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Delete Hackathon</span>
+    </nav>
 
-    <p>Are you sure you want to delete this hackathon?</p>
+    <div class="uh-card uh-card-danger uh-card-lg">
+        <span class="uh-kicker" style="color: var(--uh-rose);">Confirm Deletion</span>
+        <h1 class="h2 mb-2">Delete Hackathon</h1>
+        <p class="uh-muted mb-4">Are you sure you want to delete this hackathon?</p>
 
-    <h4>@Model.Title</h4>
-    <p>@Model.Description</p>
+        <div class="uh-info-item mb-4">
+            <h2 class="h5 mb-2">@Model.Title</h2>
+            <p class="uh-muted mb-0">@Model.Description</p>
+        </div>
 
-    <form asp-action="DeleteHackathonConfirmed" method="post">
-        <input type="hidden" name="id" value="@Model.Id" />
+        <form asp-action="DeleteHackathonConfirmed" method="post" class="d-flex flex-wrap gap-2">
+            <input type="hidden" name="id" value="@Model.Id" />
 
-        <button type="submit" class="btn btn-danger">
-            Yes, Delete
-        </button>
+            <button type="submit" class="btn uh-btn-danger-solid">
+                Yes, Delete
+            </button>
 
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-    </form>
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
 </div>

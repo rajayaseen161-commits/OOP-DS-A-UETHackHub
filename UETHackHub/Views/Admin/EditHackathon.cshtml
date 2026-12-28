@@ -1,73 +1,87 @@
-﻿
-@model UETHackHub.Models.Hackathon
+﻿@model UETHackHub.Models.Hackathon
 
 @{
     ViewData["Title"] = "Edit Hackathon";
 }
 
-<div class="container mt-5" style="max-width: 650px;">
-    <h2 class="mb-4">Edit Hackathon</h2>
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Edit Hackathon</span>
+    </nav>
 
-    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="uh-form-card">
+        <span class="uh-kicker">Configuration</span>
+        <h1 class="h2 mb-2">Edit Hackathon</h1>
+        <p class="uh-muted small mb-4">Update event details, deadlines, and publication visibility.</p>
 
-    <form asp-action="EditHackathon" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
 
-        <input asp-for="Id" type="hidden" />
+        <form asp-action="EditHackathon" method="post">
+            <input asp-for="Id" type="hidden" />
 
-        <div class="mb-3">
-            <label asp-for="Title" class="form-label"></label>
-            <input asp-for="Title" class="form-control" />
-            <span asp-validation-for="Title" class="text-danger"></span>
-        </div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label"></label>
-            <textarea asp-for="Description" class="form-control"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="StartDate" class="form-label"></label>
-            <input asp-for="StartDate" type="datetime-local"
-                   asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-        </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="StartDate" class="form-label"></label>
+                    <input asp-for="StartDate" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                </div>
 
-        <div class="mb-3">
-            <label asp-for="EndDate" class="form-label"></label>
-            <input asp-for="EndDate" type="datetime-local"
-                   asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-        </div>
+                <div class="col-md-6">
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                </div>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="RegistrationDeadline" class="form-label"></label>
-            <input asp-for="RegistrationDeadline" type="datetime-local"
-                   asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-        </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="RegistrationDeadline" class="form-label"></label>
+                    <input asp-for="RegistrationDeadline" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                </div>
 
-        <div class="mb-3">
-            <label asp-for="SubmissionDeadline" class="form-label"></label>
-            <input asp-for="SubmissionDeadline" type="datetime-local"
-                   asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-        </div>
+                <div class="col-md-6">
+                    <label asp-for="SubmissionDeadline" class="form-label"></label>
+                    <input asp-for="SubmissionDeadline" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+                </div>
+            </div>
 
-        <div class="mb-3">
-            <label asp-for="MaxTeamSize" class="form-label"></label>
-            <input asp-for="MaxTeamSize" type="number" min="1" max="4"
-                   class="form-control" />
-        </div>
+            <div class="mb-3">
+                <label asp-for="MaxTeamSize" class="form-label"></label>
+                <input asp-for="MaxTeamSize" type="number" min="1" max="4" class="form-control" />
+            </div>
 
-        @* Allows the Admin to publish or unpublish the hackathon. *@
-        <div class="form-check mb-3">
-            <input asp-for="IsPublished" class="form-check-input" />
-            <label asp-for="IsPublished" class="form-check-label">
-                Publish Hackathon
-            </label>
-        </div>
+            @* Allows the Admin to publish or unpublish the hackathon. *@
+            <div class="uh-info-item mb-4">
+                <div class="form-check m-0">
+                    <input asp-for="IsPublished" class="form-check-input" />
+                    <label asp-for="IsPublished" class="form-check-label fw-semibold">
+                        Publish Hackathon
+                    </label>
+                </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-    </form>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
 </div>
 
 @section Scripts {

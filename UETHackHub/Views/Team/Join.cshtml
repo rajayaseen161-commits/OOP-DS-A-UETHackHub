@@ -1,20 +1,35 @@
-﻿<h2>Join a Team</h2>
+﻿@{
+    ViewData["Title"] = "Join a Team";
+}
 
-<form asp-action="Join" method="post">
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="MyTeams">My Teams</a>
+        <span aria-hidden="true">/</span>
+        <span>Join</span>
+    </nav>
 
-    <div>
-        <label for="invitationCode">Invitation Code</label>
+    <div class="uh-form-card">
+        <span class="uh-kicker">Team Invite</span>
+        <h1 class="h2 mb-2">Join a Team</h1>
+        <p class="uh-muted small mb-4">Paste the invitation code shared by your team leader to join their roster.</p>
 
-        <input type="text"
-               id="invitationCode"
-               name="invitationCode"
-               placeholder="Enter invitation code" />
+        <form asp-action="Join" method="post">
+            <div asp-validation-summary="All"></div>
+
+            <div class="mb-4">
+                <label for="invitationCode" class="form-label">Invitation Code</label>
+                <input type="text"
+                       id="invitationCode"
+                       name="invitationCode"
+                       class="form-control uh-mono"
+                       placeholder="Enter invitation code" />
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Join Team</button>
+                <a asp-action="MyTeams" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <button type="submit">Join Team</button>
-
-    <div asp-validation-summary="All"></div>
-
-</form>
+</div>

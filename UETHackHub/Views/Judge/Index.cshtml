@@ -1,42 +1,62 @@
-﻿
-@model List<UETHackHub.Models.JudgeAssignment>
+﻿@model List<UETHackHub.Models.JudgeAssignment>
 
-<h2>Judge Dashboard</h2>
-
-@* Display a message when no hackathons have been assigned. *@
-@if (Model.Count == 0)
-{
-    <p>You have not been assigned to any hackathons yet.</p>
+@{
+    ViewData["Title"] = "Judge Dashboard";
 }
-else
-{
-    <h3>Your Assigned Hackathons</h3>
 
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Hackathon</th>
-            <th>Description</th>
-            <th>Start Date</th>
-            <th>End Date</th>
-            <th>Projects</th>
-        </tr>
+<div class="uh-container">
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Evaluation Desk</span>
+            <h1 class="uh-page-title">Judge Dashboard</h1>
+            <p class="uh-page-subtitle">Review assigned hackathons and evaluate submitted team projects.</p>
+        </div>
+    </div>
 
-        @foreach (var assignment in Model)
-        {
-            <tr>
-                <td>@assignment.Hackathon?.Title</td>
-                <td>@assignment.Hackathon?.Description</td>
-                <td>@assignment.Hackathon?.StartDate.ToShortDateString()</td>
-                <td>@assignment.Hackathon?.EndDate.ToShortDateString()</td>
-                @* Opens all team submissions for this assigned hackathon. *@
-<td>
-    <a asp-controller="Judge"
-       asp-action="Projects"
-       asp-route-hackathonId="@assignment.HackathonId">
-        View Projects
-    </a>
-</td>
-            </tr>
-        }
-    </table>
+    @* Display a message when no hackathons have been assigned. *@
+    @if (Model.Count == 0)
+    {
+        <div class="uh-empty">
+            <h3>No hackathons assigned yet</h3>
+            <p>You have not been assigned to any hackathons yet. Check back once an administrator assigns an event.</p>
+        </div>
     }
+    else
+    {
+        <h2 class="h5 mb-3">Your Assigned Hackathons</h2>
+
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th>Hackathon</th>
+                        <th>Description</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th class="uh-num">Projects</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var assignment in Model)
+                    {
+                        <tr>
+                            <td class="uh-row-title">@assignment.Hackathon?.Title</td>
+                            <td class="uh-row-clamp">@assignment.Hackathon?.Description</td>
+                            <td class="uh-mono text-nowrap">@assignment.Hackathon?.StartDate.ToShortDateString()</td>
+                            <td class="uh-mono text-nowrap">@assignment.Hackathon?.EndDate.ToShortDateString()</td>
+                            @* Opens all team submissions for this assigned hackathon. *@
+                            <td class="uh-num">
+                                <a asp-controller="Judge"
+                                   asp-action="Projects"
+                                   asp-route-hackathonId="@assignment.HackathonId"
+                                   class="btn btn-sm btn-primary">
+                                    View Projects
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

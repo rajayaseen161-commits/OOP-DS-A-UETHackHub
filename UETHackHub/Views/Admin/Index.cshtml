@@ -1,87 +1,132 @@
-﻿
-@model IEnumerable<UETHackHub.Models.Hackathon>
+﻿@model IEnumerable<UETHackHub.Models.Hackathon>
 
 @{
     ViewData["Title"] = "Manage Hackathons";
 }
 
-<div class="container mt-5">
-    <h2>Manage Hackathons</h2>
+<div class="uh-container">
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Admin Console</span>
+            <h1 class="uh-page-title">Manage Hackathons</h1>
+            <p class="uh-page-subtitle">Create events, configure tracks, assign judges, and publish final leaderboards.</p>
+        </div>
 
-    <a asp-action="CreateHackathon" class="btn btn-primary mb-3">
-        Create New Hackathon
-    </a>
-    <a asp-action="CreateTrack">Create New Track</a>
-    @* Opens the Admin KPI Dashboard. *@
-    <a asp-action="Dashboard" class="btn btn-info mb-3">
-        View KPI Dashboard
-    </a>
-    <a asp-action="Tracks">View All Tracks</a>
-    @* Opens the page where Admin assigns judges to hackathons *@
-<p>
-    <a asp-controller="Admin"
-       asp-action="AssignJudge">
-        Assign Judge to Hackathon
-    </a>
-    @* Opens the page for managing users with the Judge role. *@
-<p>
-    <a asp-controller="Admin"
-       asp-action="ManageJudges">
-        Manage Judges
-    </a>
-</p>
-</p>
+        <div class="uh-actions">
+            <a asp-action="CreateHackathon" class="btn btn-primary">
+                Create New Hackathon
+            </a>
+            @* Opens the Admin KPI Dashboard. *@
+            <a asp-action="Dashboard" class="btn btn-info">
+                View KPI Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="uh-quick-grid">
+        <a asp-action="CreateTrack" class="uh-quick-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Create New Track</span>
+        </a>
+
+        <a asp-action="Tracks" class="uh-quick-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>View All Tracks</span>
+        </a>
+
+        @* Opens the page where Admin assigns judges to hackathons *@
+        <a asp-controller="Admin" asp-action="AssignJudge" class="uh-quick-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+            <span>Assign Judge to Hackathon</span>
+        </a>
+
+        @* Opens the page for managing users with the Judge role. *@
+        <a asp-controller="Admin" asp-action="ManageJudges" class="uh-quick-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Manage Judges</span>
+        </a>
+    </div>
 
     @if (!Model.Any())
     {
-        <p>No hackathons have been created yet.</p>
+        <div class="uh-empty">
+            <h3>No hackathons have been created yet</h3>
+            <p>Launch your first event to start accepting team registrations and submissions.</p>
+            <a asp-action="CreateHackathon" class="btn btn-primary">Create New Hackathon</a>
+        </div>
     }
     else
     {
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Max Team Size</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach (var hackathon in Model)
-                {
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
                     <tr>
-                        <td>@hackathon.Title</td>
-                        <td>@hackathon.StartDate.ToString("dd MMM yyyy")</td>
-                        <td>@hackathon.EndDate.ToString("dd MMM yyyy")</td>
-                        <td>@hackathon.MaxTeamSize</td>
-                        <td>
-                            @(hackathon.IsPublished ? "Published" : "Draft")
-                        </td>
-                        <td>
-    <a asp-action="EditHackathon"
-       asp-route-id="@hackathon.Id"
-       class="btn btn-sm btn-warning">
-        Edit
-    </a>
-    <a asp-action="DeleteHackathon"
-   asp-route-id="@hackathon.Id"
-   class="btn btn-sm btn-danger">
-    Delete
-</a>
-                            @* Opens the results page for this hackathon. *@
-                            <a asp-action="Results"
-                               asp-route-hackathonId="@hackathon.Id"
-                               class="btn btn-sm btn-info">
-                                View Results
-                            </a>
-</td>
+                        <th>Title</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th class="uh-num">Max Team Size</th>
+                        <th>Status</th>
+                        <th class="uh-num">Actions</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var hackathon in Model)
+                    {
+                        <tr>
+                            <td class="uh-row-title">@hackathon.Title</td>
+                            <td class="uh-mono text-nowrap">@hackathon.StartDate.ToString("dd MMM yyyy")</td>
+                            <td class="uh-mono text-nowrap">@hackathon.EndDate.ToString("dd MMM yyyy")</td>
+                            <td class="uh-num">@hackathon.MaxTeamSize</td>
+                            <td>
+                                @if (hackathon.IsPublished)
+                                {
+                                    <span class="uh-status uh-status--success">Published</span>
+                                }
+                                else
+                                {
+                                    <span class="uh-status uh-status--warning">Draft</span>
+                                }
+                            </td>
+                            <td class="uh-num">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a asp-action="EditHackathon"
+                                       asp-route-id="@hackathon.Id"
+                                       class="btn btn-sm btn-warning">
+                                        Edit
+                                    </a>
+                                    <a asp-action="DeleteHackathon"
+                                       asp-route-id="@hackathon.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                    @* Opens the results page for this hackathon. *@
+                                    <a asp-action="Results"
+                                       asp-route-hackathonId="@hackathon.Id"
+                                       class="btn btn-sm btn-info">
+                                        View Results
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 </div>

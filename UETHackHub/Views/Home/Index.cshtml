@@ -2,84 +2,165 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="container mt-5">
+<section class="uh-hero">
+    <div class="container-xl px-3 px-lg-4">
+        <div class="uh-hero-grid">
+            <div>
+                <span class="uh-kicker">UET Lahore · Official Hackathon Arena</span>
+                <h1 class="uh-hero-title">
+                    Welcome to <span class="uh-gradient-text">UETHackHub</span>
+                </h1>
+                <p class="uh-hero-subtitle">Discover. Collaborate. Innovate.</p>
+                <p class="uh-hero-copy">
+                    A platform for UET students to participate in hackathons,
+                    build teams, submit projects and compete.
+                </p>
 
-    <div class="text-center py-5">
-        <h1>Welcome to UETHackHub</h1>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    @* Opens the public hackathon listing page. *@
+                    <a asp-controller="Home"
+                       asp-action="Hackathons"
+                       class="btn btn-primary btn-lg">
+                        Explore Hackathons
+                    </a>
 
-        <h3>Discover. Collaborate. Innovate.</h3>
+                    <a href="/Home/Register" class="btn btn-outline-primary btn-lg">
+                        Register
+                    </a>
+                </div>
+            </div>
 
-        <p class="mt-3">
-            A platform for UET students to participate in hackathons,
-            build teams, submit projects and compete.
-        </p>
-
-        @* Opens the public hackathon listing page. *@
-        <a asp-controller="Home"
-           asp-action="Hackathons"
-           class="btn btn-primary mt-3">
-            Explore Hackathons
-        </a>
-
-        <a href="/Home/Register" class="btn btn-outline-primary mt-3">
-            Register
-        </a>
+            <div class="uh-hero-visual" aria-label="Platform highlights">
+                <span class="uh-kicker mb-2">Built for Every Role</span>
+                <div class="uh-track-row">
+                    <div>
+                        <div class="uh-track-name">Participants</div>
+                        <div class="uh-track-meta">Form teams, invite peers, ship demos</div>
+                    </div>
+                    <span class="uh-track-num">01</span>
+                </div>
+                <div class="uh-track-row">
+                    <div>
+                        <div class="uh-track-name">Judges</div>
+                        <div class="uh-track-meta">Score innovation, execution, and pitch</div>
+                    </div>
+                    <span class="uh-track-num">02</span>
+                </div>
+                <div class="uh-track-row">
+                    <div>
+                        <div class="uh-track-name">Organizers</div>
+                        <div class="uh-track-meta">Manage tracks, KPIs, and leaderboards</div>
+                    </div>
+                    <span class="uh-track-num">03</span>
+                </div>
+            </div>
+        </div>
     </div>
+</section>
+
+<div class="container-xl px-3 px-lg-4">
+    <hr class="uh-divider" />
 
     @* Explains the basic workflow of UET HackHub. *@
-    <section id="how-it-works" class="container mt-5 mb-5">
-
-        <h2>How It Works</h2>
-
-        <div class="row mt-4">
-
-            <div class="col-md-4">
-                <h5>1. Join a Hackathon</h5>
-                <p>Explore published hackathons and register your team.</p>
-            </div>
-
-            <div class="col-md-4">
-                <h5>2. Build and Submit</h5>
-                <p>Create a team, collaborate on your project, and submit it before the deadline.</p>
-            </div>
-
-            <div class="col-md-4">
-                <h5>3. Get Evaluated</h5>
-                <p>Judges evaluate projects, and published results reveal the leaderboard.</p>
-            </div>
-
+    <section id="how-it-works" class="uh-section">
+        <div class="uh-section-head">
+            <span class="uh-kicker">Workflow</span>
+            <h2 class="uh-section-title">How It Works</h2>
+            <p class="uh-lead mb-0">From registration to final rankings in three straightforward steps.</p>
         </div>
 
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <span class="uh-step-index">01. Register</span>
+                    <h3 class="h5 mb-2">1. Join a Hackathon</h3>
+                    <p class="uh-muted mb-0">Explore published hackathons and register your team.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <span class="uh-step-index">02. Ship</span>
+                    <h3 class="h5 mb-2">2. Build and Submit</h3>
+                    <p class="uh-muted mb-0">Create a team, collaborate on your project, and submit it before the deadline.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <span class="uh-step-index">03. Compete</span>
+                    <h3 class="h5 mb-2">3. Get Evaluated</h3>
+                    <p class="uh-muted mb-0">Judges evaluate projects, and published results reveal the leaderboard.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <hr />
+    <hr class="uh-divider" />
 
-    <h2 class="text-center mb-4">What Can You Do?</h2>
-
-    <div class="row text-center">
-
-        <div class="col-md-4 mb-3">
-            <h4>Discover Hackathons</h4>
-            <p>Explore competitions and participate in events.</p>
+    <section class="uh-section">
+        <div class="uh-section-head text-center">
+            <span class="uh-kicker">Capabilities</span>
+            <h2 class="uh-section-title">What Can You Do?</h2>
         </div>
 
-        <div class="col-md-4 mb-3">
-            <h4>Build Teams</h4>
-            <p>Create teams and invite other students.</p>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <div class="uh-icon-box mx-auto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="h5 mb-2">Discover Hackathons</h3>
+                    <p class="uh-muted mb-0">Explore competitions and participate in events.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <div class="uh-icon-box uh-icon-box--indigo mx-auto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="h5 mb-2">Build Teams</h3>
+                    <p class="uh-muted mb-0">Create teams and invite other students.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="uh-card uh-card-interactive h-100">
+                    <div class="uh-icon-box uh-icon-box--amber mx-auto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="h5 mb-2">Submit Projects</h3>
+                    <p class="uh-muted mb-0">Showcase your work and compete with others.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="col-md-4 mb-3">
-            <h4>Submit Projects</h4>
-            <p>Showcase your work and compete with others.</p>
+    <section class="uh-section pt-2" id="hackathons">
+        <div class="uh-cta-band">
+            <span class="uh-kicker">Season 2026</span>
+            <h2 class="uh-section-title mb-2">Ready to Participate?</h2>
+            <p class="uh-lead mx-auto mb-4">Join UETHackHub and start your hackathon journey.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a asp-controller="Home" asp-action="Hackathons" class="btn btn-primary btn-lg">
+                    Browse Events
+                </a>
+                <a asp-controller="Home" asp-action="Archive" class="btn btn-secondary btn-lg">
+                    View Archive
+                </a>
+            </div>
         </div>
-
-    </div>
-
-    <hr />
-
-    <div class="text-center py-4" id="hackathons">
-        <h2>Ready to Participate?</h2>
-        <p>Join UETHackHub and start your hackathon journey.</p>
-    </div>
-
+    </section>
 </div>

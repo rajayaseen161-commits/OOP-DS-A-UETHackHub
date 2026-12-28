@@ -1,51 +1,127 @@
-﻿<h2>UETHackHub - Admin KPI Dashboard</h2>
+﻿@{
+    ViewData["Title"] = "Admin KPI Dashboard";
+    int totalSubmissions = Convert.ToInt32(ViewBag.TotalSubmissions ?? 0);
+    int evaluatedProjects = Convert.ToInt32(ViewBag.EvaluatedProjects ?? 0);
+    int progressPercent = totalSubmissions > 0
+        ? (int)Math.Round((double)evaluatedProjects * 100 / totalSubmissions)
+        : 0;
+}
 
-<hr />
+<div class="uh-container">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>KPI Dashboard</span>
+    </nav>
 
-<h3>Platform Statistics</h3>
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Analytics</span>
+            <h1 class="uh-page-title">UETHackHub - Admin KPI Dashboard</h1>
+            <p class="uh-page-subtitle">Live snapshot of events, participants, teams, submissions, and judging progress.</p>
+        </div>
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Metric</th>
-        <th>Total</th>
-    </tr>
+        <div class="uh-actions">
+            <a asp-action="Index" class="btn btn-secondary">Back to Admin Home</a>
+        </div>
+    </div>
 
-    <tr>
-        <td>Total Hackathons</td>
-        <td>@ViewBag.TotalHackathons</td>
-    </tr>
+    <div class="uh-kpi-grid">
+        <div class="uh-kpi-card uh-kpi-card--cyan">
+            <span class="uh-kpi-label">Total Hackathons</span>
+            <span class="uh-kpi-value">@ViewBag.TotalHackathons</span>
+            <span class="uh-kpi-meta">Created on platform</span>
+        </div>
 
-    <tr>
-        <td>Registered Participants</td>
-        <td>@ViewBag.TotalParticipants</td>
-    </tr>
+        <div class="uh-kpi-card uh-kpi-card--indigo">
+            <span class="uh-kpi-label">Registered Participants</span>
+            <span class="uh-kpi-value">@ViewBag.TotalParticipants</span>
+            <span class="uh-kpi-meta">Active student accounts</span>
+        </div>
 
-    <tr>
-        <td>Registered Judges</td>
-        <td>@ViewBag.TotalJudges</td>
-    </tr>
+        <div class="uh-kpi-card">
+            <span class="uh-kpi-label">Registered Judges</span>
+            <span class="uh-kpi-value">@ViewBag.TotalJudges</span>
+            <span class="uh-kpi-meta">Assigned evaluators</span>
+        </div>
 
-    <tr>
-        <td>Total Teams</td>
-        <td>@ViewBag.TotalTeams</td>
-    </tr>
+        <div class="uh-kpi-card uh-kpi-card--cyan">
+            <span class="uh-kpi-label">Total Teams</span>
+            <span class="uh-kpi-value">@ViewBag.TotalTeams</span>
+            <span class="uh-kpi-meta">Formed across events</span>
+        </div>
 
-    <tr>
-        <td>Project Submissions</td>
-        <td>@ViewBag.TotalSubmissions</td>
-    </tr>
+        <div class="uh-kpi-card uh-kpi-card--indigo">
+            <span class="uh-kpi-label">Project Submissions</span>
+            <span class="uh-kpi-value">@ViewBag.TotalSubmissions</span>
+            <span class="uh-kpi-meta">Delivered repositories</span>
+        </div>
 
-    <tr>
-        <td>Evaluated Projects</td>
-        <td>@ViewBag.EvaluatedProjects</td>
-    </tr>
+        <div class="uh-kpi-card uh-kpi-card--emerald">
+            <span class="uh-kpi-label">Evaluated Projects</span>
+            <span class="uh-kpi-value">@ViewBag.EvaluatedProjects</span>
+            <span class="uh-kpi-meta">Scored by judges</span>
+        </div>
 
-    <tr>
-        <td>Projects Awaiting Evaluation</td>
-        <td>@ViewBag.PendingEvaluations</td>
-    </tr>
-</table>
+        <div class="uh-kpi-card uh-kpi-card--amber">
+            <span class="uh-kpi-label">Projects Awaiting Evaluation</span>
+            <span class="uh-kpi-value">@ViewBag.PendingEvaluations</span>
+            <span class="uh-kpi-meta">Pending review</span>
+        </div>
+    </div>
 
-<hr />
+    <div class="uh-card mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+            <h2 class="h5 mb-0">Evaluation Completion</h2>
+            <span class="uh-mono fw-semibold text-white">@progressPercent%</span>
+        </div>
+        <div class="uh-progress-track" role="progressbar" aria-valuenow="@progressPercent" aria-valuemin="0" aria-valuemax="100">
+            <div class="uh-progress-fill" style="width: @progressPercent%"></div>
+        </div>
+        <p class="uh-muted small mt-2 mb-0">
+            @evaluatedProjects of @totalSubmissions submitted project@(totalSubmissions == 1 ? "" : "s") evaluated.
+        </p>
+    </div>
 
-<a asp-action="Index">Back to Admin Home</a>
+    <h2 class="h5 mb-3">Platform Statistics</h2>
+    <div class="uh-table-wrap">
+        <table class="uh-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th class="uh-num">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Hackathons</td>
+                    <td class="uh-num fw-bold text-white">@ViewBag.TotalHackathons</td>
+                </tr>
+                <tr>
+                    <td>Registered Participants</td>
+                    <td class="uh-num fw-bold text-white">@ViewBag.TotalParticipants</td>
+                </tr>
+                <tr>
+                    <td>Registered Judges</td>
+                    <td class="uh-num fw-bold text-white">@ViewBag.TotalJudges</td>
+                </tr>
+                <tr>
+                    <td>Total Teams</td>
+                    <td class="uh-num fw-bold text-white">@ViewBag.TotalTeams</td>
+                </tr>
+                <tr>
+                    <td>Project Submissions</td>
+                    <td class="uh-num fw-bold text-white">@ViewBag.TotalSubmissions</td>
+                </tr>
+                <tr>
+                    <td>Evaluated Projects</td>
+                    <td class="uh-num fw-bold" style="color: var(--uh-emerald);">@ViewBag.EvaluatedProjects</td>
+                </tr>
+                <tr>
+                    <td>Projects Awaiting Evaluation</td>
+                    <td class="uh-num fw-bold" style="color: var(--uh-amber);">@ViewBag.PendingEvaluations</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

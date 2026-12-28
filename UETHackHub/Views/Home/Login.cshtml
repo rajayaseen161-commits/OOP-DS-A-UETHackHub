@@ -1,51 +1,58 @@
-﻿
-@model UETHackHub.Models.LoginViewModel
+﻿@model UETHackHub.Models.LoginViewModel
 
 @{
     ViewData["Title"] = "Login";
 }
 
-<div class="container mt-5" style="max-width: 500px;">
-
-    <h2 class="text-center mb-4">Login to UETHackHub</h2>
-
-    <div asp-validation-summary="All" class="text-danger"></div>
-
-    <form asp-controller="Home" asp-action="Login" method="post">
-
-
-        <div class="mb-3">
-            <label asp-for="Email" class="form-label"></label>
-            <input asp-for="Email" class="form-control" />
-            <span asp-validation-for="Email" class="text-danger"></span>
+<div class="uh-auth-shell">
+    <div class="uh-form-card">
+        <div class="text-center mb-4">
+            <span class="uh-kicker">Welcome Back</span>
+            <h1 class="h2 mb-2">Login to UETHackHub</h1>
+            <p class="uh-muted small mb-0">Access your teams, submissions, and event dashboard.</p>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Password" class="form-label"></label>
-            <input asp-for="Password" type="password"
-                   class="form-control" />
-            <span asp-validation-for="Password" class="text-danger"></span>
-        </div>
+        <div asp-validation-summary="All" class="text-danger"></div>
 
-        <div class="form-check mb-3">
-            <input asp-for="RememberMe" class="form-check-input" />
-            <label asp-for="RememberMe" class="form-check-label">
-                Remember me
-            </label>
-        </div>
+        <form asp-controller="Home" asp-action="Login" method="post">
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="name@uet.edu.pk" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
 
-        <button type="submit" class="btn btn-primary w-100">
-            Login
-        </button>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="uh-pw-wrap">
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                    <button type="button" class="uh-pw-toggle" data-toggle-password aria-label="Show password">Show</button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
 
-        <div class="text-center mt-3">
-    <a asp-controller="Home" asp-action="ForgotPassword">
-        Forgot Password?
-    </a>
-</div>
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="form-check m-0">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label small">
+                        Remember me
+                    </label>
+                </div>
 
-    </form>
+                <a asp-controller="Home" asp-action="ForgotPassword" class="small">
+                    Forgot Password?
+                </a>
+            </div>
 
+            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center uh-muted small mt-4 mb-0">
+            New to UETHackHub?
+            <a asp-controller="Home" asp-action="Register" class="fw-semibold">Create an account</a>
+        </p>
+    </div>
 </div>
 
 @section Scripts {

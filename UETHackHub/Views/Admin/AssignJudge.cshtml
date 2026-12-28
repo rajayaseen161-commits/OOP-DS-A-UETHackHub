@@ -1,47 +1,59 @@
-﻿
-@using UETHackHub.Models
+﻿@using UETHackHub.Models
 
-<h2>Assign Judge to Hackathon</h2>
-
-@if (TempData["Success"] != null)
-{
-    <p style="color:green">@TempData["Success"]</p>
+@{
+    ViewData["Title"] = "Assign Judge";
 }
 
-<form asp-action="AssignJudge" method="post">
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Assign Judge</span>
+    </nav>
 
-    <div asp-validation-summary="All"></div>
+    <div class="uh-form-card">
+        <span class="uh-kicker">Judging Panel</span>
+        <h1 class="h2 mb-2">Assign Judge to Hackathon</h1>
+        <p class="uh-muted small mb-4">Select an event and a registered judge to grant project evaluation access.</p>
 
-    <div>
-        <label>Select Hackathon</label>
-        <select name="hackathonId">
-            <option value="">-- Select Hackathon --</option>
-            @foreach (var hackathon in ViewBag.Hackathons)
-            {
-                <option value="@hackathon.Id">
-                    @hackathon.Title
-                </option>
-            }
-        </select>
+        @if (TempData["Success"] != null)
+        {
+            <div class="uh-alert uh-alert--success">@TempData["Success"]</div>
+        }
+
+        <form asp-action="AssignJudge" method="post">
+            <div asp-validation-summary="All"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Hackathon</label>
+                <select name="hackathonId" class="form-select">
+                    <option value="">-- Select Hackathon --</option>
+                    @foreach (var hackathon in ViewBag.Hackathons)
+                    {
+                        <option value="@hackathon.Id">
+                            @hackathon.Title
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Select Judge</label>
+                <select name="judgeId" class="form-select">
+                    <option value="">-- Select Judge --</option>
+                    @foreach (var judge in ViewBag.Judges)
+                    {
+                        <option value="@judge.Id">
+                            @judge.FullName (@judge.Email)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Assign Judge</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to Admin Home</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <div>
-        <label>Select Judge</label>
-        <select name="judgeId">
-            <option value="">-- Select Judge --</option>
-            @foreach (var judge in ViewBag.Judges)
-            {
-                <option value="@judge.Id">
-                    @judge.FullName (@judge.Email)
-                </option>
-            }
-        </select>
-    </div>
-
-    <br />
-
-    <button type="submit">Assign Judge</button>
-
-</form>
+</div>

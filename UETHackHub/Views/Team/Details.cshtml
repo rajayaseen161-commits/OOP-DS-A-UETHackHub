@@ -1,107 +1,164 @@
 ﻿@model UETHackHub.Models.Team
 
-@if (TempData["Error"] != null)
-{
-    <p style="color:red">@TempData["Error"]</p>
+@{
+    ViewData["Title"] = "Team Details";
+    bool deadlinePassed = Model.Hackathon != null && Model.Hackathon.SubmissionDeadline < DateTime.Now;
 }
 
-<h2>Team Details</h2>
+<div class="uh-container">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="MyTeams">My Teams</a>
+        <span aria-hidden="true">/</span>
+        <span>@Model.Name</span>
+    </nav>
 
-<h3>@Model.Name</h3>
+    @if (TempData["Error"] != null)
+    {
+        <div class="uh-alert uh-alert--danger">@TempData["Error"]</div>
+    }
 
-<p>
-    <strong>Hackathon:</strong> @Model.Hackathon?.Title
-</p>
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Team Details</span>
+            <h1 class="uh-page-title">@Model.Name</h1>
+            <p class="uh-page-subtitle">@Model.Hackathon?.Title</p>
+        </div>
 
-<p>
-    <strong>Team Leader:</strong> @Model.Leader?.FullName
-</p>
+        <div class="uh-actions">
+            <a asp-controller="Submission"
+               asp-action="Create"
+               asp-route-teamId="@Model.Id"
+               class="btn btn-primary">
+                Submit Project
+            </a>
+            <a asp-action="MyTeams" class="btn btn-secondary">Back to My Teams</a>
+        </div>
+    </div>
 
-<p>
-    <strong>Invitation Code:</strong> @Model.InvitationCode
-</p>
+    <div class="uh-info-grid">
+        <div class="uh-info-item">
+            <div class="uh-info-label">Hackathon</div>
+            <div class="uh-info-value">@Model.Hackathon?.Title</div>
+        </div>
 
-<h3>Team Members</h3>
+        <div class="uh-info-item">
+            <div class="uh-info-label">Team Leader</div>
+            <div class="uh-info-value">@Model.Leader?.FullName</div>
+        </div>
 
-<hr />
+        <div class="uh-info-item">
+            <div class="uh-info-label">Invitation Code</div>
+            <div class="uh-info-value">
+                <span class="uh-invite-code">
+                    <span>@Model.InvitationCode</span>
+                    <button type="button" class="uh-copy-btn" data-copy-code="@Model.InvitationCode" aria-label="Copy invitation code">
+                        Copy
+                    </button>
+                </span>
+            </div>
+        </div>
+    </div>
 
-<h3>Project Submission</h3>
+    @if (deadlinePassed)
+    {
+        <div class="uh-alert uh-alert--danger">
+            Submission is closed because the submission deadline has passed.
+        </div>
+    }
 
-@if (ViewBag.Submission != null)
-{
-    <p><strong>Project Title:</strong> @ViewBag.Submission.Title</p>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="uh-card h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h2 class="h4 mb-0">Project Submission</h2>
+                    @if (ViewBag.Submission != null)
+                    {
+                        <span class="uh-status uh-status--success">Submitted</span>
+                    }
+                    else
+                    {
+                        <span class="uh-status uh-status--warning">Not Submitted</span>
+                    }
+                </div>
 
-    <p><strong>Abstract:</strong> @ViewBag.Submission.Abstract</p>
+                @if (ViewBag.Submission != null)
+                {
+                    <div class="mb-3">
+                        <div class="uh-info-label">Project Title</div>
+                        <div class="h5 mb-0">@ViewBag.Submission.Title</div>
+                    </div>
 
-    <p><strong>Technology Stack:</strong> @ViewBag.Submission.TechnologyStack</p>
+                    <div class="mb-3">
+                        <div class="uh-info-label">Abstract</div>
+                        <p class="uh-muted mb-0">@ViewBag.Submission.Abstract</p>
+                    </div>
 
-    <p>
-        <strong>GitHub Repository:</strong>
-        <a href="@ViewBag.Submission.RepoURL" target="_blank">
-            Open Repository
-        </a>
-    </p>
+                    <div class="mb-3">
+                        <div class="uh-info-label">Technology Stack</div>
+                        <div class="uh-mono small text-white">@ViewBag.Submission.TechnologyStack</div>
+                    </div>
 
-    <p>
-        <strong>Demo:</strong>
-        <a href="@ViewBag.Submission.DemoURL" target="_blank">
-            Open Demo
-        </a>
-    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a href="@ViewBag.Submission.RepoURL" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                            Open Repository
+                        </a>
+                        <a href="@ViewBag.Submission.DemoURL" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                            Open Demo
+                        </a>
+                    </div>
 
-    <p><strong>Submitted At:</strong> @ViewBag.Submission.SubmittedAt</p>
-   <p>
-    <a asp-controller="Submission"
-       asp-action="Edit"
-       asp-route-teamId="@Model.Id">
-        Edit Project Submission
-    </a>
-</p>
+                    <p class="uh-muted small uh-mono mb-3">
+                        <strong>Submitted At:</strong> @ViewBag.Submission.SubmittedAt
+                    </p>
 
-@if (Model.Hackathon != null &&
-     Model.Hackathon.SubmissionDeadline < DateTime.Now)
-{
-    <p style="color:red">
-        Editing is unavailable because the submission deadline has passed.
-    </p>
-}
-}
-else
-{
-    <p>Your team has not submitted a project yet.</p>
-}
+                    <a asp-controller="Submission"
+                       asp-action="Edit"
+                       asp-route-teamId="@Model.Id"
+                       class="btn btn-warning">
+                        Edit Project Submission
+                    </a>
 
-<table>
-    <thead>
-        <tr>
-            <th>Full Name</th>
-            <th>Email</th>
-        </tr>
-    </thead>
+                    @if (deadlinePassed)
+                    {
+                        <div class="uh-alert uh-alert--danger mt-3 mb-0">
+                            Editing is unavailable because the submission deadline has passed.
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="uh-muted mb-3">Your team has not submitted a project yet.</p>
+                    <a asp-controller="Submission"
+                       asp-action="Create"
+                       asp-route-teamId="@Model.Id"
+                       class="btn btn-primary">
+                        Submit Project
+                    </a>
+                }
+            </div>
+        </div>
 
-    <tbody>
-        @foreach (var member in Model.TeamMembers)
-        {
-            <tr>
-                <td>@member.User?.FullName</td>
-                <td>@member.User?.Email</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<a asp-action="MyTeams">Back to My Teams</a>
-<p>
-    <a asp-controller="Submission"
-       asp-action="Create"
-       asp-route-teamId="@Model.Id">
-        Submit Project
-    </a>
-</p>
-@if (Model.Hackathon != null &&
-     Model.Hackathon.SubmissionDeadline < DateTime.Now)
-{
-    <p style="color:red">
-        Submission is closed because the submission deadline has passed.
-    </p>
-}
+        <div class="col-lg-5">
+            <h2 class="h4 mb-3">Team Members</h2>
+            <div class="uh-table-wrap">
+                <table class="uh-table">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in Model.TeamMembers)
+                        {
+                            <tr>
+                                <td class="uh-row-title">@member.User?.FullName</td>
+                                <td class="uh-muted small">@member.User?.Email</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,49 +1,79 @@
-﻿
-@model List<UETHackHub.Models.ApplicationUser>
+﻿@model List<UETHackHub.Models.ApplicationUser>
 
-<h2>Manage Judges</h2>
-
-@* Display success or error messages after a role change. *@
-@if (TempData["Success"] != null)
-{
-    <p style="color:green">@TempData["Success"]</p>
+@{
+    ViewData["Title"] = "Manage Judges";
 }
 
-@if (TempData["Error"] != null)
-{
-    <p style="color:red">@TempData["Error"]</p>
-}
+<div class="uh-container">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Manage Judges</span>
+    </nav>
 
-<h3>Registered Users Available for Judge Role</h3>
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Role Management</span>
+            <h1 class="uh-page-title">Manage Judges</h1>
+            <p class="uh-page-subtitle">Registered users available for Judge role promotion.</p>
+        </div>
 
-@if (Model.Count == 0)
-{
-    <p>No eligible users are available.</p>
-}
-else
-{
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Roll Number</th>
-            <th>Action</th>
-        </tr>
+        <div class="uh-actions">
+            <a asp-action="AssignJudge" class="btn btn-primary">Assign Judge</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to Admin Home</a>
+        </div>
+    </div>
 
-        @foreach (var user in Model)
-        {
-            <tr>
-                <td>@user.FullName</td>
-                <td>@user.Email</td>
-                <td>@user.RollNumber</td>
-                <td>
-                    @* Sends the selected user's ID to the promotion action. *@
-                    <form asp-action="PromoteToJudge" method="post">
-                        <input type="hidden" name="userId" value="@user.Id" />
-                        <button type="submit">Make Judge</button>
-                    </form>
-                </td>
-            </tr>
-        }
-    </table>
-}
+    @* Display success or error messages after a role change. *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="uh-alert uh-alert--success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="uh-alert uh-alert--danger">@TempData["Error"]</div>
+    }
+
+    <h2 class="h5 mb-3">Registered Users Available for Judge Role</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="uh-empty">
+            <h3>No eligible users are available</h3>
+            <p>All registered users have already been assigned or no accounts exist yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Roll Number</th>
+                        <th class="uh-num">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="uh-row-title">@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td class="uh-mono">@user.RollNumber</td>
+                            <td class="uh-num">
+                                @* Sends the selected user's ID to the promotion action. *@
+                                <form asp-action="PromoteToJudge" method="post" class="m-0 d-inline">
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Make Judge</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

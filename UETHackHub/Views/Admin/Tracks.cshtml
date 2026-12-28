@@ -1,33 +1,66 @@
 ﻿@model IEnumerable<UETHackHub.Models.Track>
 
-<h2>All Tracks</h2>
+@{
+    ViewData["Title"] = "All Tracks";
+}
 
-<p>
-    <a asp-action="CreateTrack">Create New Track</a>
-</p>
+<div class="uh-container">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <span>Tracks</span>
+    </nav>
 
-<table>
-    <thead>
-        <tr>
-            <th>Track Name</th>
-            <th>Description</th>
-            <th>Hackathon</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+    <div class="uh-page-head">
+        <div>
+            <span class="uh-kicker">Challenge Categories</span>
+            <h1 class="uh-page-title">All Tracks</h1>
+            <p class="uh-page-subtitle">Organize problem statements and judging themes across hackathons.</p>
+        </div>
 
-    <tbody>
-        @foreach (var track in Model)
-        {
-            <tr>
-                <td>@track.Name</td>
-                <td>@track.Description</td>
-                <td>@track.Hackathon?.Title</td>
-                <td>
-    <a asp-action="EditTrack" asp-route-id="@track.Id">Edit</a>
-    <a asp-action="DeleteTrack" asp-route-id="@track.Id">Delete</a>
-</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <div class="uh-actions">
+            <a asp-action="CreateTrack" class="btn btn-primary">Create New Track</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to Admin Home</a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="uh-empty">
+            <h3>No tracks created yet</h3>
+            <p>Add tracks so participants know what domains they can build for.</p>
+            <a asp-action="CreateTrack" class="btn btn-primary">Create New Track</a>
+        </div>
+    }
+    else
+    {
+        <div class="uh-table-wrap">
+            <table class="uh-table">
+                <thead>
+                    <tr>
+                        <th>Track Name</th>
+                        <th>Description</th>
+                        <th>Hackathon</th>
+                        <th class="uh-num">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var track in Model)
+                    {
+                        <tr>
+                            <td class="uh-row-title">@track.Name</td>
+                            <td class="uh-row-clamp">@track.Description</td>
+                            <td>@track.Hackathon?.Title</td>
+                            <td class="uh-num">
+                                <div class="d-inline-flex gap-2">
+                                    <a asp-action="EditTrack" asp-route-id="@track.Id" class="btn btn-sm btn-warning">Edit</a>
+                                    <a asp-action="DeleteTrack" asp-route-id="@track.Id" class="btn btn-sm btn-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

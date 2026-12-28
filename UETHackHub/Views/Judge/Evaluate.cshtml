@@ -1,61 +1,82 @@
-﻿
-@model UETHackHub.Models.Evaluation
+﻿@model UETHackHub.Models.Evaluation
 
 @{
     ViewData["Title"] = "Evaluate Project";
 }
 
-<h2>Evaluate Project</h2>
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Judge" asp-action="Index">Judge Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <span>Evaluate Project</span>
+    </nav>
 
-<!-- This form sends the Judge's scores and feedback to the POST Evaluate action. -->
-<form asp-controller="Judge" asp-action="Evaluate" method="post">
+    <div class="uh-form-card">
+        <span class="uh-kicker">Scoring Rubric</span>
+        <h1 class="h2 mb-2">Evaluate Project</h1>
+        <p class="uh-muted small mb-4">Rate each criterion from 1 to 10 and provide constructive written feedback.</p>
 
-    <!-- Identifies which submission is being evaluated. -->
-    <input type="hidden" asp-for="SubmissionId" />
+        <div class="uh-score-summary" aria-live="polite">
+            <div>
+                <div class="fw-semibold text-white">Estimated Overall Score</div>
+                <div class="uh-muted small">Average across Innovation, Technical Execution, and Presentation</div>
+            </div>
+            <div class="uh-score-live" id="uhLiveScoreAverage">— / 10</div>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="Innovation" class="form-label">
-            Innovation (1–10)
-        </label>
-        <input asp-for="Innovation" type="number"
-               min="1" max="10" class="form-control" />
-        <span asp-validation-for="Innovation" class="text-danger"></span>
+        <!-- This form sends the Judge's scores and feedback to the POST Evaluate action. -->
+        <form asp-controller="Judge" asp-action="Evaluate" method="post" id="uhEvaluateForm">
+            <!-- Identifies which submission is being evaluated. -->
+            <input type="hidden" asp-for="SubmissionId" />
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Innovation" class="form-label">
+                        Innovation (1–10)
+                    </label>
+                    <input asp-for="Innovation" type="number"
+                           min="1" max="10" class="form-control uh-mono" data-score-input />
+                    <span asp-validation-for="Innovation" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="TechnicalExecution" class="form-label">
+                        Technical Execution (1–10)
+                    </label>
+                    <input asp-for="TechnicalExecution" type="number"
+                           min="1" max="10" class="form-control uh-mono" data-score-input />
+                    <span asp-validation-for="TechnicalExecution" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Presentation" class="form-label">
+                        Presentation (1–10)
+                    </label>
+                    <input asp-for="Presentation" type="number"
+                           min="1" max="10" class="form-control uh-mono" data-score-input />
+                    <span asp-validation-for="Presentation" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Feedback" class="form-label">
+                    Written Feedback
+                </label>
+                <textarea asp-for="Feedback" class="form-control" rows="5" placeholder="Highlight strengths, technical depth, and areas to improve..."></textarea>
+                <span asp-validation-for="Feedback" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Save Evaluation
+                </button>
+                <a asp-controller="Judge" asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="TechnicalExecution" class="form-label">
-            Technical Execution (1–10)
-        </label>
-        <input asp-for="TechnicalExecution" type="number"
-               min="1" max="10" class="form-control" />
-        <span asp-validation-for="TechnicalExecution" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Presentation" class="form-label">
-            Presentation (1–10)
-        </label>
-        <input asp-for="Presentation" type="number"
-               min="1" max="10" class="form-control" />
-        <span asp-validation-for="Presentation" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Feedback" class="form-label">
-            Written Feedback
-        </label>
-        <textarea asp-for="Feedback" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="Feedback" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Save Evaluation
-    </button>
-
-    <a asp-controller="Judge" asp-action="Index" class="btn btn-secondary">
-        Cancel
-    </a>
-</form>
+</div>
 
 <!-- Enables client-side validation for the form. -->
 @section Scripts {

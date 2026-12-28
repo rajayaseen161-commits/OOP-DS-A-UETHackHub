@@ -1,33 +1,38 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Choose Verification Method";
     var email = ViewBag.Email as string;
 }
 
-<div class="container mt-5" style="max-width: 500px;">
+<div class="uh-auth-shell">
+    <div class="uh-form-card text-center">
+        <div class="uh-icon-box mx-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+        </div>
 
-    <h2 class="text-center mb-3">Verify Your Email</h2>
+        <h1 class="h2 mb-2">Verify Your Email</h1>
+        <p class="uh-muted mb-4">
+            Choose how you want to verify your UET email address.
+        </p>
 
-    <p class="text-center">
-        Choose how you want to verify your UET email address.
-    </p>
+        <div class="mb-3">
+            <form asp-controller="Home" asp-action="SendOtp" method="post">
+                <input type="hidden" name="email" value="@email" />
+                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                    Verify using OTP
+                </button>
+            </form>
+        </div>
 
-    <div class="mb-3">
-    <form asp-controller="Home" asp-action="SendOtp" method="post">
-        <input type="hidden" name="email" value="@email" />
-        <button type="submit" class="btn btn-primary w-100">
-            Verify using OTP
-        </button>
-    </form>
-</div>
-
-<div>
-    <form asp-controller="Home" asp-action="SendVerificationLink" method="post">
-        <input type="hidden" name="email" value="@email" />
-        <button type="submit" class="btn btn-secondary w-100">
-            Verify using Email Link
-        </button>
-    </form>
-</div>
-
+        <div>
+            <form asp-controller="Home" asp-action="SendVerificationLink" method="post">
+                <input type="hidden" name="email" value="@email" />
+                <button type="submit" class="btn btn-secondary w-100 btn-lg">
+                    Verify using Email Link
+                </button>
+            </form>
+        </div>
+    </div>
 </div>

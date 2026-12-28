@@ -1,55 +1,63 @@
-﻿
-@model UETHackHub.Models.Submission
+﻿@model UETHackHub.Models.Submission
 
-<h2>Edit Project Submission</h2>
+@{
+    ViewData["Title"] = "Edit Project Submission";
+}
 
-<form asp-action="Edit" method="post">
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Team" asp-action="MyTeams">My Teams</a>
+        <span aria-hidden="true">/</span>
+        <span>Edit Submission</span>
+    </nav>
 
-    <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="TeamId" />
+    <div class="uh-form-card">
+        <span class="uh-kicker">Update Submission</span>
+        <h1 class="h2 mb-2">Edit Project Submission</h1>
+        <p class="uh-muted small mb-4">Refine your project details and links before the submission deadline closes.</p>
 
-    <div asp-validation-summary="All"></div>
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="TeamId" />
 
-    <div>
-        <label asp-for="Title">Project Title</label>
-        <input asp-for="Title" />
-        <span asp-validation-for="Title"></span>
+            <div asp-validation-summary="All"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Project Title</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Abstract" class="form-label">Project Abstract</label>
+                <textarea asp-for="Abstract" rows="5" class="form-control"></textarea>
+                <span asp-validation-for="Abstract" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TechnologyStack" class="form-label">Technology Stack</label>
+                <input asp-for="TechnologyStack" class="form-control uh-mono" />
+                <span asp-validation-for="TechnologyStack" class="text-danger"></span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="RepoURL" class="form-label">GitHub Repository URL</label>
+                    <input asp-for="RepoURL" class="form-control" />
+                    <span asp-validation-for="RepoURL" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DemoURL" class="form-label">Demo URL</label>
+                    <input asp-for="DemoURL" class="form-control" />
+                    <span asp-validation-for="DemoURL" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+                <a asp-controller="Team" asp-action="Details" asp-route-id="@Model.TeamId" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <div>
-        <label asp-for="Abstract">Project Abstract</label>
-        <textarea asp-for="Abstract" rows="5"></textarea>
-        <span asp-validation-for="Abstract"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="TechnologyStack">Technology Stack</label>
-        <input asp-for="TechnologyStack" />
-        <span asp-validation-for="TechnologyStack"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="RepoURL">GitHub Repository URL</label>
-        <input asp-for="RepoURL" />
-        <span asp-validation-for="RepoURL"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="DemoURL">Demo URL</label>
-        <input asp-for="DemoURL" />
-        <span asp-validation-for="DemoURL"></span>
-    </div>
-
-    <br />
-
-    <button type="submit">Save Changes</button>
-
-</form>
+</div>

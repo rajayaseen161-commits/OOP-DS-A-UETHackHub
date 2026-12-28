@@ -1,56 +1,62 @@
-﻿
-@model UETHackHub.Models.Submission
+﻿@model UETHackHub.Models.Submission
 
-<h2>Submit Your Project</h2>
+@{
+    ViewData["Title"] = "Submit Your Project";
+}
 
-<h3>Team: @ViewBag.TeamName</h3>
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-controller="Team" asp-action="MyTeams">My Teams</a>
+        <span aria-hidden="true">/</span>
+        <span>Submit Project</span>
+    </nav>
 
-<form asp-action="Create" method="post">
+    <div class="uh-form-card">
+        <span class="uh-kicker">Project Submission</span>
+        <h1 class="h2 mb-1">Submit Your Project</h1>
+        <p class="uh-muted small mb-4">Team: <strong class="text-white">@ViewBag.TeamName</strong></p>
 
-    <input type="hidden" asp-for="TeamId" value="@ViewBag.TeamId" />
+        <form asp-action="Create" method="post">
+            <input type="hidden" asp-for="TeamId" value="@ViewBag.TeamId" />
 
-    <div asp-validation-summary="All"></div>
+            <div asp-validation-summary="All"></div>
 
-    <div>
-        <label asp-for="Title">Project Title</label>
-        <input asp-for="Title" />
-        <span asp-validation-for="Title"></span>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Project Title</label>
+                <input asp-for="Title" class="form-control" placeholder="e.g. CampusPulse Smart Transit" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Abstract" class="form-label">Project Abstract</label>
+                <textarea asp-for="Abstract" rows="5" class="form-control" placeholder="Summarize the problem, your solution, and its impact..."></textarea>
+                <span asp-validation-for="Abstract" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TechnologyStack" class="form-label">Technology Stack</label>
+                <input asp-for="TechnologyStack" class="form-control uh-mono" placeholder="C#, ASP.NET, SQL Server" />
+                <span asp-validation-for="TechnologyStack" class="text-danger"></span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="RepoURL" class="form-label">GitHub Repository URL</label>
+                    <input asp-for="RepoURL" class="form-control" placeholder="https://github.com/..." />
+                    <span asp-validation-for="RepoURL" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DemoURL" class="form-label">Demo URL</label>
+                    <input asp-for="DemoURL" class="form-control" placeholder="https://..." />
+                    <span asp-validation-for="DemoURL" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">Submit Project</button>
+                <a asp-controller="Team" asp-action="Details" asp-route-id="@ViewBag.TeamId" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <div>
-        <label asp-for="Abstract">Project Abstract</label>
-        <textarea asp-for="Abstract" rows="5"></textarea>
-        <span asp-validation-for="Abstract"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="TechnologyStack">Technology Stack</label>
-        <input asp-for="TechnologyStack" placeholder="C#, ASP.NET, SQL Server" />
-        <span asp-validation-for="TechnologyStack"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="RepoURL">GitHub Repository URL</label>
-        <input asp-for="RepoURL" />
-        <span asp-validation-for="RepoURL"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="DemoURL">Demo URL</label>
-        <input asp-for="DemoURL" />
-        <span asp-validation-for="DemoURL"></span>
-    </div>
-
-    <br />
-
-    <button type="submit">Submit Project</button>
-
-</form>
+</div>

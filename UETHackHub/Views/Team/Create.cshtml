@@ -1,37 +1,48 @@
 ﻿@model UETHackHub.Models.Team
 
-<h2>Create a Team</h2>
+@{
+    ViewData["Title"] = "Create a Team";
+}
 
-<form asp-action="Create" method="post">
-    <div asp-validation-summary="All"></div>
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="MyTeams">My Teams</a>
+        <span aria-hidden="true">/</span>
+        <span>Create</span>
+    </nav>
 
-    <div>
-        <label asp-for="Name">Team Name</label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name"></span>
+    <div class="uh-form-card">
+        <span class="uh-kicker">Squad Formation</span>
+        <h1 class="h2 mb-2">Create a Team</h1>
+        <p class="uh-muted small mb-4">Name your team and pick a hackathon to generate a shareable invitation code.</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Team Name</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. Quantum Builders" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="HackathonId" class="form-label">Select Hackathon</label>
+                <select asp-for="HackathonId" class="form-select">
+                    <option value="">-- Select Hackathon --</option>
+                    @foreach (var hackathon in ViewBag.Hackathons)
+                    {
+                        <option value="@hackathon.Id">
+                            @hackathon.Title
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="HackathonId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Create Team</button>
+                <a asp-action="MyTeams" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <div>
-        <label asp-for="HackathonId">Select Hackathon</label>
-
-        <select asp-for="HackathonId">
-            <option value="">-- Select Hackathon --</option>
-
-            @foreach (var hackathon in ViewBag.Hackathons)
-            {
-                <option value="@hackathon.Id">
-                    @hackathon.Title
-                </option>
-            }
-        </select>
-
-        <span asp-validation-for="HackathonId"></span>
-    </div>
-
-    <br />
-
-    <button type="submit">Create Team</button>
-
-</form>
+</div>

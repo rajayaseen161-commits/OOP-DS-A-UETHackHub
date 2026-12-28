@@ -1,44 +1,54 @@
 ﻿@model UETHackHub.Models.Track
 
-<h2>Create Track</h2>
+@{
+    ViewData["Title"] = "Create Track";
+}
 
-<form asp-action="CreateTrack" method="post">
+<div class="uh-container uh-container-narrow">
+    <nav class="uh-breadcrumb" aria-label="Breadcrumb">
+        <a asp-action="Index">Admin Panel</a>
+        <span aria-hidden="true">/</span>
+        <a asp-action="Tracks">Tracks</a>
+        <span aria-hidden="true">/</span>
+        <span>Create</span>
+    </nav>
 
-    <div>
-        <label asp-for="Name">Track Name</label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name"></span>
+    <div class="uh-form-card">
+        <span class="uh-kicker">Challenge Theme</span>
+        <h1 class="h2 mb-2">Create Track</h1>
+        <p class="uh-muted small mb-4">Attach a focused innovation track to an existing hackathon.</p>
+
+        <form asp-action="CreateTrack" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Track Name</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. AI &amp; Healthcare" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the problem space and expectations..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="HackathonId" class="form-label">Select Hackathon</label>
+                <select asp-for="HackathonId" class="form-select">
+                    <option value="">-- Select Hackathon --</option>
+                    @foreach (var hackathon in ViewBag.Hackathons)
+                    {
+                        <option value="@hackathon.Id">
+                            @hackathon.Title
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="HackathonId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Create Track</button>
+                <a asp-action="Tracks" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
     </div>
-
-    <br />
-
-    <div>
-        <label asp-for="Description">Description</label>
-        <textarea asp-for="Description"></textarea>
-        <span asp-validation-for="Description"></span>
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="HackathonId">Select Hackathon</label>
-
-        <select asp-for="HackathonId">
-            <option value="">-- Select Hackathon --</option>
-
-            @foreach (var hackathon in ViewBag.Hackathons)
-            {
-                <option value="@hackathon.Id">
-                    @hackathon.Title
-                </option>
-            }
-        </select>
-
-        <span asp-validation-for="HackathonId"></span>
-    </div>
-
-    <br />
-
-    <button type="submit">Create Track</button>
-
-</form>
+</div>
